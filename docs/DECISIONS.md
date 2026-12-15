@@ -6,6 +6,23 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
 
 ---
 
+## D-055 - Byline update: P.P. added as third author
+
+- **Date:** 2026-12-15
+- **Status:** accepted (author metadata update; signatures pending)
+- **Context:** the author supplied the details for project role Author 3.
+- **Decision:** the byline becomes Md. Atikur Rahaman (first author), Saiful Alam Sabbir (second
+  author), Pratay Paul (third author; ORCID `0009-0004-4520-3263`, e-mail
+  `spprottoypal@gmail.com`, CRediT Writing - review & editing), Ohidujjaman Tuhin (corresponding
+  author; supervisor). Updated in `paper/toolresults.tex`, `CITATION.cff`,
+  `docs/submission/authorship.md`, `docs/submission/cover_letter.md` and the checklist sign-off
+  table.
+- **Consequences:** all authors' signatures remain pending. The v1.0.2 DOI archive carries the
+  earlier two-author `CITATION.cff`; a v1.0.3 deposit would be needed to update the archived
+  metadata.
+
+---
+
 ## D-054 - Byline update: S.A.S. added as co-author; O.T. becomes corresponding author
 
 - **Date:** 2026-12-15
