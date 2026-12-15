@@ -49,4 +49,4 @@ sign-off on the byline/ORCID/CRediT freeze (`docs/submission/authorship.md`). No
 interests; no external funding (university H200 slice in kind).
 
 Sincerely,
-Md. Atikur Rahaman, Saiful Alam Sabbir, Pratay Paul, Ohidujjaman Tuhin (corresponding author)
+Md. Atikur Rahaman, Saiful Alam Sabbir, Pratay Paul, Md. Sarowar Alam Sourov, Ohidujjaman Tuhin (corresponding author)

@@ -1,6 +1,6 @@
 # Author list freeze — ToolResult-800 v1.0
 
-Status: reconciled to the byline 2026-12-15 (D-054, D-055); **signatures pending**.
+Status: reconciled to the byline 2026-12-15 (D-054, D-055, D-056); **signatures pending**.
 No change to order, spelling, e-mail, ORCID, or CRediT without sign-off from all authors.
 
 ## Byline (matches `paper/toolresults.tex`)
@@ -23,13 +23,18 @@ No change to order, spelling, e-mail, ORCID, or CRediT without sign-off from all
    - E-mail: spprottoypal@gmail.com
    - ORCID: 0009-0004-4520-3263
    - CRediT: Writing – review & editing
-4. **Ohidujjaman Tuhin** — corresponding author (supervisor)
+4. **Md. Sarowar Alam Sourov** — project role Author 4
+   - Affiliation: same as above
+   - E-mail: msourov2310302@bscse.uiu.ac.bd
+   - ORCID: 0009-0006-2326-772X
+   - CRediT: Writing – review & editing
+5. **Ohidujjaman Tuhin** — corresponding author (supervisor)
    - Affiliation: same as above
    - E-mail: ohidujjaman@cse.uiu.ac.bd
    - ORCID: 0000-0002-8776-7145
    - CRediT: Supervision, Validation, Writing – review & editing
 
-Ghost-credit check (C14/M18): no other contributors are credited beyond the four listed
+Ghost-credit check (C14/M18): no other contributors are credited beyond the five listed
 (prior M.M.A. entries reconciled out in P4.1). AI-agent sessions are tooling, not authors, and
 are disclosed in the paper's AI-use statement.
 
@@ -38,4 +43,5 @@ are disclosed in the paper's AI-use statement.
 - [ ] M.A.R. confirms order, spelling, e-mail, ORCID, CRediT — date: ______
 - [ ] S.A.S. confirms order, spelling, e-mail, ORCID, CRediT — date: ______
 - [ ] P.P. confirms order, spelling, e-mail, ORCID, CRediT — date: ______
+- [ ] M.S.A.S. confirms order, spelling, e-mail, ORCID, CRediT — date: ______
 - [ ] O.T. confirms order, spelling, e-mail, ORCID, CRediT — date: ______

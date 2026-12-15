@@ -78,9 +78,9 @@ them.
 
 ## Author sign-off
 
-| Item | M.A.R. | S.A.S. | P.P. | O.T. | Date |
-|---|---|---|---|---|---|
-| Byline / ORCID / CRediT freeze | _pending_ | _pending_ | _pending_ | _pending_ | |
-| Ethics determination cited | _pending_ | _pending_ | _pending_ | _pending_ | |
-| DOI + tag + release approved | _pending_ | _pending_ | _pending_ | _pending_ | |
-| Submission approved | _pending_ | _pending_ | _pending_ | _pending_ | |
+| Item | M.A.R. | S.A.S. | P.P. | M.S.A.S. | O.T. | Date |
+|---|---|---|---|---|---|---|
+| Byline / ORCID / CRediT freeze | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | |
+| Ethics determination cited | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | |
+| DOI + tag + release approved | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | |
+| Submission approved | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ | |
