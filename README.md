@@ -1,6 +1,6 @@
 # Tool-Result Errors in Language-Model Agents
 
-**A fixed-prefix causal study of detection, reliance, and recovery when tool results are wrong.**
+**A pre-registered fixed-prefix measurement study of detection, silent propagation, and recovery when tool results are wrong.**
 
 [![CI](https://github.com/Atik203/tool-observation/actions/workflows/ci.yml/badge.svg)](https://github.com/Atik203/tool-observation/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)

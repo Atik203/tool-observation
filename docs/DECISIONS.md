@@ -6,6 +6,48 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
 
 ---
 
+## D-057 - Skill-aligned manuscript rewrite and figure regeneration
+
+- **Date:** 2026-12-15
+- **Status:** accepted (manuscript rewrite; authors to verify and own the final wording)
+- **Context:** the authors requested a major paper revision against the `academic-writer-humanizer`
+  guideline and a complete figure-quality pass (Figure 1 diagram/padding fixes; all figures at
+  600 DPI with larger, legible type).
+- **Decision:** restructured `paper/toolresults.tex` to the skill's six numbered sections
+  (Introduction; Conventional Method; Proposed Method; Experiment; Results; Conclusion), with
+  Discussion and Limitations merged into Results as Section 5.4 and their labels preserved. The
+  Abstract answers the six supervisor questions in 250 words; the Introduction is three
+  substantive paragraphs plus the existing `tab:neighbors`; the Conclusion is one 160-word
+  paragraph; core subsections are capped at five per section with no `\paragraph` headings.
+  Evaluation Metrics (4.5) is the canonical home for every metric equation (34 display blocks,
+  37 equation labels) with formal `where` definitions; 10 new metric labels formalise metrics
+  previously reported only in prose, and 17 equations plus `tab:models` moved from the old
+  Proposed Method. All 69 bibliography keys remain cited, all 11 tables and 10 figures remain,
+  no supplement was added, and all substantive numbers, gate failures, audits and caveats are
+  preserved. All ten figures were regenerated at exact printed width with 600 DPI: schematics at
+  5.871 in with >=9.0 pt effective type and padded/clipped layouts (Figure 1 redesigned with
+  connector buses, padded chips and two-line footer), result figures at their printed widths with
+  >=10.5 pt effective type and fixed label/legend collisions. `scripts/check_paper_structure.py`
+  now enforces the six-section architecture, <=300-word abstract, <=35-word captions, <=5
+  subsections per section and no `\paragraph` headings; `tests/test_figures.py` reflects the
+  >=9/10 pt floors; `scripts/18_build_release.py` TABLE_MAP order was updated for Table 4/5
+  (`tab:gate-status` before `tab:models`).
+- **Consequences:** the rewritten paper compiles clean-room to **26 pages, 0 undefined
+  references/citations, 0 undefined labels, 69/69 bib keys cited, 73 unique labels**; the
+  14-file Overleaf package and PDFs are rebuilt. The v1.0.2 Zenodo archive is unchanged
+  (v1.0.3 would be needed for archive parity with this rewrite). The text is AI-assisted,
+  author-overseen drafting (skill rung C/D); the authors must verify the prose and the following
+  flagged items before submission: (1) Section 4.5 defines the recovery risk set with the
+  semantic `signatures_differ` wording used by Results rather than the old
+  `$Y^{U}=1$ or $Y^{A}=1$` wording; (2) a Clopper--Pearson lower-bound formula is stated without
+  a citation because `ref.bib` has no entry; (3) context-length values (20,681/1,024/24,576)
+  differ from some comments/prereg notes; (4) `eq:alpha` prose says ordinal while the equation
+  implements nominal/interval difference functions; (5) recall-adjusted silent share is reported
+  as approximately 28.5% while 21.3/0.75 is 28.4%; (6) task-utility adequacy counts and the 14
+  unparsed pairs retain the existing manuscript wording.
+
+---
+
 ## D-056 - Byline update: M.S.A.S. added as fourth author
 
 - **Date:** 2026-12-15

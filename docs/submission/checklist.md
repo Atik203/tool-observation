@@ -18,14 +18,20 @@ them.
 - [x] 6 keywords (journal cap); 4 highlights ≤85 chars (`docs/submission/highlights.md`).
 - [x] Fig. 4 is a labeled conceptual schematic (T5); no draft stamps; no `\pending{}` uses.
 - [x] PDF metadata title matches; byline/ORCID/CRediT reconciled (pending signatures below).
+- [x] Skill-aligned structure (D-057): six numbered main sections; Discussion and Limitations merged
+  into Results 5.4 with labels preserved; 250-word six-question Abstract; three-paragraph
+  Introduction; one-paragraph Conclusion; captions <=35 words; figures at 600 DPI and printed
+  width with >=9 pt (schematics) / >=10.5 pt (result plots) effective type
+  (`python scripts/check_paper_structure.py` passes).
 - [x] Clean-room compile from the 14-file Overleaf zip with the installed TeX Live 2026:
   `latexmk -pdf -interaction=nonstopmode -halt-on-error toolresults.tex` in a fresh temp
   directory — final tree compiles to **26 pages, 0 undefined references, 0 undefined
-  citations, 0 LaTeX warnings, 0 BibTeX warnings**; the remaining output is 2 font
-  warnings and 46 pdfTeX duplicate-destination notices. No absolute paths in the
+  citations, 0 BibTeX warnings**; output includes one pre-existing overfull-hbox notice at
+  the CAS `\maketitle` frontmatter (acknowledged by `\hfuzz=120pt`) and 21 pdfTeX
+  duplicate-destination notices, with 0 font warnings. No absolute paths in the
   extracted sources.
   `dist/toolresults-overleaf.zip` is rebuilt from the committed `paper/` tree and
-  checksummed (14 files). Structural checks also pass locally: 75/75 labels defined,
+  checksummed (14 files). Structural checks also pass locally: 73/73 labels defined,
   all floats cited, all cite keys resolve (`pytest tests/test_release.py`).
 
 ## Release / DOI
