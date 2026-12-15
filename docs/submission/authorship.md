@@ -20,7 +20,7 @@ No change to order, spelling, e-mail, ORCID, or CRediT without sign-off from all
    - CRediT: Data curation, Validation
 3. **Ohidujjaman Tuhin** — corresponding author (supervisor)
    - Affiliation: same as above
-   - E-mail: [TBD — author to confirm]
+   - E-mail: ohidujjaman@cse.uiu.ac.bd
    - ORCID: 0000-0002-8776-7145
    - CRediT: Supervision, Validation, Writing – review & editing
 

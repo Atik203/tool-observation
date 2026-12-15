@@ -20,8 +20,9 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
   `docs/submission/cover_letter.md`, the checklist sign-off table, and the audit wording that
   previously said the human annotator was not on the byline. S.A.S. e-mail
   `ssabbir2320105@bscse.uiu.ac.bd`, ORCID `0009-0009-8460-1295`.
-- **Consequences:** O.T.'s e-mail is still TBD and must be supplied before submission; all
-  authors' signatures on order, spelling, e-mail, ORCID and CRediT remain pending. The v1.0.2 DOI
+- **Consequences:** O.T.'s e-mail is `ohidujjaman@cse.uiu.ac.bd` (recorded in the manuscript,
+  `CITATION.cff`, authorship record and cover letter); all authors' signatures on order, spelling,
+  e-mail, ORCID and CRediT remain pending. The v1.0.2 DOI
   archive (published 2026-11-23) carries the earlier two-author `CITATION.cff`; a v1.0.3 deposit
   would be needed to update the archived metadata.
 
