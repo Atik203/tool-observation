@@ -17,7 +17,7 @@
 | **P1 — Calibration** | ✅ | G1 (amended under A-004) | 60 prefixes × 3 models; prompt/parser frozen |
 | **P2 — Main run** | ✅ | G2 | 21,611 generations; 8.9 GPU-hours |
 | **P3 — Labels and analysis** | ✅ | G3 / G4 | β 0.877; three gate criteria failed |
-| **P4 — Paper revision** | ✅ | Review register P0/P1 cleared | 36-page measurement paper; 11 main + 14 supplement tables; 248-word abstract |
+| **P4 — Paper revision** | ✅ | Review register P0/P1 cleared | 26-page measurement paper; 11 tables; 247-word abstract |
 | **P5 — Release and submission** | 🔄 | Release + submission checklist | DOI `10.5281/zenodo.24449882`; 139-file v1.0.2 package; clean-room compile; author sign-offs pending |
 | **P6 — Q1/A\* hardening** | ✅ | Register V1–V7 closed | Record integrity A-007–A-011; unified v2 numbers; PII redaction v1.0.1; path scrub v1.0.2; row-level refits; renderer-2 bound |
 
@@ -72,7 +72,7 @@ The detailed 25-row G0 table and ten-day sprint from the original plan are retir
 2. 🔄 Ethics determination pending; AI-use statement updated in the manuscript. A single human annotator completed the label-free sheets (D-051, D-052).
 3. ✅ DOI minted: v1.0.2 `10.5281/zenodo.24449882` (concept `10.5281/zenodo.24449466`); data card, manifest, prefixes, perturbation records, audit packets, analysis JSONs and ledger extracts published.
 4. ✅ τ-bench MIT notice and model output licenses verified (`docs/submission/license_verification.md`); venue confirmation pending.
-5. ✅ 14-file Overleaf package built and clean-room compiled (36 pages, 0 undefined citations).
+5. ✅ 14-file Overleaf package built and clean-room compiled (26 pages, 0 undefined citations).
 6. 🔄 Cover letter and highlights drafted; journal/editor fields and final sign-off pending.
 7. ⏳ Submit; archive the signed submission checklist and gate record.
 

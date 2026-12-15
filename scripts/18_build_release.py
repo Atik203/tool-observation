@@ -106,8 +106,7 @@ VOLATILE_KEYS = frozenset({"recorded_utc", "git_commit"})
 # ---------------------------------------------------------------------------
 # kind: measured (recomputable from a bundled artifact), protocol
 # (pre-registered rule, no data artifact), definitional (no data artifact).
-# section/table_no: the paper's split — 11 main-text tables (numbered 1-11)
-# and 14 supplementary tables (S1-S14, ``\section*{Supplementary tables}``).
+# section/table_no: the paper's 11 main-text tables (numbered 1-11).
 
 TABLE_MAP: list[dict[str, str]] = [
     # --- main text (Tables 1-11) ---
@@ -167,76 +166,6 @@ TABLE_MAP: list[dict[str, str]] = [
      "artifact": "analysis/g4_recovery_v2.json; analysis/g4_recovery.json (v1 reconciliation note only)",
      "keys": "crude 24.4/32.9/21.3% (54/221; 116/353; 80/376); KM 28.2/44.6/22.0%; one v1 hash-set reconciliation note 27.3/34.7/27.2% (72/264; 141/406; 112/412) = semantic events + hash-only 18/25/32",
      "producer": "scripts/15_recovery_reestimate.py; 14_recovery_report.py", "kind": "measured"},
-    # --- supplementary (Tables S1-S14) ---
-    {"label": "tab:supply", "section": "supplement", "table_no": "S1",
-     "title": "G0 harvest supply and freeze counts",
-     "artifact": "artifacts/audit/g0_report.md; manifests/toolresult800_v1.json; labels/g0_audit_result.json",
-     "keys": "13,605 candidates; 5,516 eligible; 99.91% replay; 800+80 sample",
-     "producer": "scripts/00_pin_source.py..06_freeze.py", "kind": "measured"},
-    {"label": "tab:gates", "section": "supplement", "table_no": "S2",
-     "title": "Gate criteria (protocol)",
-     "artifact": "docs/GATES.md (protocol, frozen pre-run)", "keys": "G0-G4 thresholds",
-     "producer": "protocol (no data artifact)", "kind": "protocol"},
-    {"label": "tab:envelope", "section": "supplement", "table_no": "S3",
-     "title": "Planned vs executed generation envelope",
-     "artifact": "traces/** (21,611 rows); costs/main_cost.json",
-     "keys": "13,200 base + 7,211 recovery + 1,200 jitter; 8.9 GPU-h",
-     "producer": "scripts/09_run.py; 09a_run_all.py; 09b_recovery.py", "kind": "measured"},
-    {"label": "tab:pilot", "section": "supplement", "table_no": "S4",
-     "title": "Pilot screening signal (N=60, synthetic)",
-     "artifact": "paper (pilot ledger predates frozen pipeline; screening only, D-003)",
-     "keys": "54/60 consult; 0/60 placebo jitter; 5/60 error switch; 8.3pp [1.3,15.3]; p=.0625",
-     "producer": "pilot (not pooled with confirmatory)", "kind": "measured"},
-    {"label": "tab:g1", "section": "supplement", "table_no": "S5",
-     "title": "G1 calibration outcomes",
-     "artifact": "labels/g1_calibration_v3.json",
-     "keys": "parse 96.7-100%; s0-vs-s1 jitter 10.5-13.3%; s3 35.6-56.1%; refusal 0-1.7%",
-     "producer": "calibration harness (D-024/D-025/D-026)", "kind": "measured"},
-    {"label": "tab:diagnostics", "section": "supplement", "table_no": "S6",
-     "title": "Linearity diagnostics (quadratic + categorical LRT)",
-     "artifact": "analysis/prereg_secondary.json; analysis/inference_robustness.json",
-     "keys": "pooled categorical LRT 25.03 p=3.7e-6; quadratic 10.31 p=1.3e-3",
-     "producer": "scripts/13_analyze.py; 16_inference_robustness.py", "kind": "measured"},
-    {"label": "tab:missing", "section": "supplement", "table_no": "S7",
-     "title": "Missingness by model x arm x parse",
-     "artifact": "analysis/missingness_marginal.json; traces/**",
-     "keys": "525 = 326 unparsed prose + 199 V-unparsed-filtered; 205 hard + 250 refusals",
-     "producer": "scripts/13_analyze.py (T5 reconciliation)", "kind": "measured"},
-    {"label": "tab:typology", "section": "supplement", "table_no": "S8",
-     "title": "Switch typology (strata mover classes)",
-     "artifact": "analysis/switch_typology.json",
-     "keys": "47.8% never; 23.9% always; 19.0% dose-responsive; 9.3% placebo",
-     "producer": "scripts/13_analyze.py", "kind": "measured"},
-    {"label": "tab:armrates", "section": "supplement", "table_no": "S9",
-     "title": "Per-arm switch rates",
-     "artifact": "analysis/g3_analysis.json",
-     "keys": "arm_table any/n per model-arm; s0 19.8/31.9/38.1%",
-     "producer": "scripts/13_analyze.py", "kind": "measured"},
-    {"label": "tab:panel", "section": "supplement", "table_no": "S10",
-     "title": "Verification panel agreement",
-     "artifact": "labels/panel_record.json; labels/second_rater_agreement.json",
-     "keys": "outcome 158/160; recovery 66/80; severity 114/120 + 108/120; second-rater a=.917/k=.942/k=.918",
-     "producer": "verification panel (D-043)", "kind": "measured"},
-    {"label": "tab:wrongdir", "section": "supplement", "table_no": "S11",
-     "title": "Wrong-direction endpoint (exclusive classes)",
-     "artifact": "analysis/wrong_direction.json",
-     "keys": "1258/1964 = 64.1% [61.9,66.1]; caught 30; ambiguous 676",
-     "producer": "scripts/17_wrong_direction.py", "kind": "measured"},
-    {"label": "tab:utility", "section": "supplement", "table_no": "S12",
-     "title": "Task-utility endpoint (exploratory, single-agent coded)",
-     "artifact": "analysis/new_evidence.json; packets/task_utility_*.json",
-     "keys": "adequate s0 55.7% -> s3 28.7%; harmful 15.7% -> 38.3%; McNemar b=42/c=11 p=2.2e-5; k=.92 (36/38)",
-     "producer": "scripts/16_task_utility.py (T6; GPU 0.0h)", "kind": "measured"},
-    {"label": "tab:recovery_all", "section": "supplement", "table_no": "S13",
-     "title": "Recovery all cells (transient + persistent, v2 KM)",
-     "artifact": "analysis/g4_recovery_v2.json",
-     "keys": "9-cell n/Events/crude/KM/RMST/t12; t12 range 4.7-10.9",
-     "producer": "scripts/15_recovery_reestimate.py", "kind": "measured"},
-    {"label": "tab:sensitivity", "section": "supplement", "table_no": "S14",
-     "title": "Recovery sensitivity (censoring/never-run/parse bounds)",
-     "artifact": "analysis/g4_recovery_v2.json",
-     "keys": "never-run bounds <39%; parse-as-recovery 66.3% Ministral uninformative upper bound",
-     "producer": "scripts/15_recovery_reestimate.py", "kind": "measured"},
 ]
 
 # ---------------------------------------------------------------------------
@@ -841,13 +770,10 @@ def paper_audit_json() -> dict:
     """Paper-side facts L1 needs, snapshotted so the package validates alone."""
     tex_path = REPO_ROOT / "paper" / "toolresults.tex"
     tex = tex_path.read_text(encoding="utf-8")
-    supp_at = tex.index("\\section*{Supplementary tables}")
     main_labels = list(
-        dict.fromkeys(re.findall(r"\\label\{(tab:[^}]+)\}", tex[:supp_at]))
+        dict.fromkeys(re.findall(r"\\label\{(tab:[^}]+)\}", tex))
     )
-    supp_labels = list(
-        dict.fromkeys(re.findall(r"\\label\{(tab:[^}]+)\}", tex[supp_at:]))
-    )
+    supp_labels: list[str] = []
     marker = "Run-risk-set (v1) reconciliation"
     note_count = tex.count(marker)
     outside = tex
@@ -1713,14 +1639,13 @@ def validate_tree(root: Path, rerun: bool = False) -> dict:
         supp_nos = [row["table_no"] for row in TABLE_MAP if row["section"] == "supplement"]
         check(
             "table-map-coverage",
-            sorted(mapped_main + mapped_supp) == labels
+            sorted(mapped_main) == labels
+            and mapped_supp == []
             and mapped_main == main_labels
-            and mapped_supp == supp_labels
             and len(mapped_main) == 11
-            and supp_nos == [f"S{i}" for i in range(1, 15)]
             and [row["table_no"] for row in TABLE_MAP if row["section"] == "main"]
             == [str(i) for i in range(1, 12)],
-            f"{len(mapped_main)} main (ordered) + {len(mapped_supp)} supplement",
+            f"{len(mapped_main)} main tables (no supplement)",
         )
     except (OSError, ValueError, KeyError) as exc:
         check("table-map-coverage", False, str(exc))

@@ -89,28 +89,21 @@ def test_stats_helpers_known_values() -> None:
 
 
 def test_table_map_covers_all_labels() -> None:
-    labels = sorted(set(re.findall(r"\\label\{(tab:[^}]+)\}", _tex())))
+    tex = _tex()
+    labels = sorted(set(re.findall(r"\\label\{(tab:[^}]+)\}", tex)))
     mapped = sorted(row["label"] for row in build_release.TABLE_MAP)
     assert labels == mapped
-    assert len(mapped) == 25
-
-    tex = _tex()
-    supp_at = tex.index("\\section*{Supplementary tables}")
-    main_labels = list(dict.fromkeys(re.findall(r"\\label\{(tab:[^}]+)\}", tex[:supp_at])))
-    supp_ordered = list(dict.fromkeys(re.findall(r"\\label\{(tab:[^}]+)\}", tex[supp_at:])))
+    assert len(mapped) == 11
+    main_labels = list(dict.fromkeys(re.findall(r"\\label\{(tab:[^}]+)\}", tex)))
     mapped_main = [row["label"] for row in build_release.TABLE_MAP if row["section"] == "main"]
     mapped_supp = [row["label"] for row in build_release.TABLE_MAP if row["section"] == "supplement"]
-    # Ordered, not set-only: the paper prints main tables in MAP order.
     assert mapped_main == main_labels and len(mapped_main) == 11
-    assert mapped_supp == supp_ordered and len(mapped_supp) == 14
+    assert mapped_supp == []
     assert [row["table_no"] for row in build_release.TABLE_MAP if row["section"] == "main"] == [
         str(i) for i in range(1, 12)
     ]
-    assert [row["table_no"] for row in build_release.TABLE_MAP if row["section"] == "supplement"] == [
-        f"S{i}" for i in range(1, 15)
-    ]
     for row in build_release.TABLE_MAP:
-        assert row["section"] in ("main", "supplement"), row["label"]
+        assert row["section"] == "main", row["label"]
         assert row["kind"] in ("measured", "protocol", "definitional"), row["label"]
         # A raw pipe would break the generated Markdown table (S9 regression).
         for field in ("title", "artifact", "keys", "producer"):
@@ -121,7 +114,7 @@ def test_paper_audit_snapshot_matches_paper() -> None:
     audit = build_release.paper_audit_json()
     assert audit["main_labels"][0] == "tab:neighbors"
     assert audit["main_labels"][-1] == "tab:recovery"
-    assert len(audit["main_labels"]) == 11 and len(audit["supplement_labels"]) == 14
+    assert len(audit["main_labels"]) == 11 and audit["supplement_labels"] == []
     assert audit["recovery_note"] == {
         "marker": "Run-risk-set (v1) reconciliation",
         "count": 1,

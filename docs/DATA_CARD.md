@@ -152,8 +152,8 @@ within-prefix contrasts and for benchmarking detection/flagging behavior.
 - Recovery is observed for four steps; longer horizons are censored.
 - Severity is ordinal and s=3 is compound.
 - Label-free audit ratings were produced by blind rater sessions operated with an AI agent and
-  checked by a multi-role agent panel, author-overseen (D-043). A single human annotator (project
-  role Author 2; not on the byline) later re-rated the same label-free items (G0 40, severity
+  checked by a multi-role agent panel, author-overseen (D-043). Co-author Saiful Alam Sabbir
+  (project role Author 2) later re-rated the same label-free items (G0 40, severity
   120, outcome 160, recovery 80, verify 20; D-051, D-052); the annotation-kit outcome and
   recovery packets include the arm and severity/regime columns, so that re-rating is not
   arm-blind. The task-utility endpoint is single-agent coded, author-overseen (D-044). Agreement
@@ -199,8 +199,9 @@ Packaged and published at `release/ToolResult-800-v1.0.2/` (139 files; version D
 - `code/` — `09c_rescore.py` (parser-v4 rescore for the confirmatory main ledgers),
   `20_renderer2.py`, and the two `toolobs` second-renderer modules, so the released
   comparators can be rebuilt from the released ledgers.
-- `ATTRIBUTION.md`, `DATA_LICENSE.md`, `CHANGELOG.md`, `TABLE_MAP.md` (all 25 paper tables:
-  11 main + S1–S14, in paper order), `VALIDATION.md` (one-command validation),
+- `ATTRIBUTION.md`, `DATA_LICENSE.md`, `CHANGELOG.md`, `TABLE_MAP.md` (the v1.0.2 archive's
+  25-table map: 11 main + S1–S14, in archived paper order; the submission version contains the
+  11 main tables only), `VALIDATION.md` (one-command validation),
   `paper_audit.json` (paper-side label/reconciliation snapshot used by L1), `SHA256SUMS`,
   `release_record.json`, `pii_rescan.json` (including `n_redactions`), `path_rescan.json`
   (path-scrub counts and the 0-residual result).

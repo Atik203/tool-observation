@@ -1,7 +1,7 @@
 # Cover letter — ToolResult-800 measurement study
 
-[Journal: TBD — author to fill. Editor: TBD. Corresponding author: Md. Atikur Rahaman
-<mrahaman2310298@bscse.uiu.ac.bd>, Computer Science and Engineering,
+[Journal: TBD — author to fill. Editor: TBD. Corresponding author: Ohidujjaman Tuhin
+<e-mail TBD>, Computer Science and Engineering,
 United International University, Dhaka 1212, Bangladesh.]
 
 Dear Editor,
@@ -49,4 +49,4 @@ sign-off on the byline/ORCID/CRediT freeze (`docs/submission/authorship.md`; O.T
 still TBD). No competing interests; no external funding (university H200 slice in kind).
 
 Sincerely,
-Md. Atikur Rahaman (corresponding author), Ohidujjaman Tuhin
+Md. Atikur Rahaman, Saiful Alam Sabbir, Ohidujjaman Tuhin (corresponding author)

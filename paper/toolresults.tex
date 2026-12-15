@@ -1,4 +1,5 @@
 \documentclass[a4paper,fleqn]{cas-sc}
+\geometry{paperwidth=210mm,paperheight=297mm}
 
 \usepackage{float}
 \usepackage[utf8]{inputenc}
@@ -12,9 +13,8 @@
 \usepackage{booktabs}
 \usepackage{algorithm}
 \usepackage{algpseudocode}
-% Float placement: the manuscript carries 11 main-text tables, 14 supplementary
-% tables, and 10 figures. Allow pages to hold more than two floats and keep text
-% pages from breaking early.
+% Float placement: the manuscript carries 11 tables and 10 figures. Allow pages to
+% hold more than two floats and keep text pages from breaking early.
 \setcounter{topnumber}{3}
 \setcounter{bottomnumber}{2}
 \setcounter{totalnumber}{5}
@@ -251,15 +251,19 @@
 % e-mail addresses, ORCID iDs, CRediT allocation).
 % ---------------------------------------------------------------------------
 
-% First author and corresponding author
+% First author
 \author[1]{Md. Atikur Rahaman}[orcid=0009-0008-2945-4117]
-\cormark[1]
 \ead{mrahaman2310298@bscse.uiu.ac.bd}
 \credit{Conceptualization, Data curation, Formal analysis, Investigation, Methodology, Project administration, Resources, Software, Validation, Visualization, Writing - original draft, Writing - review \& editing}
 
+% Human annotator (project role Author 2)
+\author[1]{Saiful Alam Sabbir}[orcid=0009-0009-8460-1295]
+\ead{ssabbir2320105@bscse.uiu.ac.bd}
+\credit{Data curation, Validation}
 
-% Supervisor
+% Supervisor and corresponding author
 \author[1]{Ohidujjaman Tuhin}[orcid=0000-0002-8776-7145]
+\cormark[1]
 \credit{Supervision, Validation, Writing - review \& editing}
 
 % Address/affiliation
@@ -269,7 +273,7 @@
   postcode={1212},
   country={Bangladesh}}
 
-\cortext[cor1]{Corresponding author: Md. Atikur Rahaman}
+\cortext[cor1]{Corresponding author: Ohidujjaman Tuhin}
 
 % Abstract. Design numbers are sourced from README.md, ROADMAP.md,
 % docs/PROTOCOL.md, and docs/DATA_CARD.md; confirmatory values from
@@ -307,7 +311,7 @@
 \maketitle
 \endgroup
 \hypersetup{
-  pdfauthor={Md. Atikur Rahaman, Ohidujjaman Tuhin},
+  pdfauthor={Md. Atikur Rahaman, Saiful Alam Sabbir, Ohidujjaman Tuhin},
   pdftitle={Tool-Result Errors in Language-Model Agents: A Fixed-Prefix Measurement Study of Switches, Silent Propagation, and Recovery}
 }
 \linenumbers
@@ -622,8 +626,7 @@ JSON-parseable observations. Excluding the profile and PII tools
 candidates. The operational value-used rule, which keeps a prefix only when at least one
 observation scalar appears in the donor's factual continuation after normalization, left
 5{,}516 eligible prefixes: 1{,}434 airline and 4{,}082 retail. Replay against the pinned task
-database matched 5{,}511 of 5{,}516 eligible prefixes (99.91\%). Table~\ref{tab:supply} reports
-the funnel. A prefix is eligible if it contains a real tool message, a reconstructable prefix, at least one
+database matched 5{,}511 of 5{,}516 eligible prefixes (99.91\%). A prefix is eligible if it contains a real tool message, a reconstructable prefix, at least one
 scalar value used in the donor's factual continuation, PII-scrubbed content, a replay match of at
 least 98\%, and a lossless $s=0$ rendering. Replay is the step that makes an observation a real
 environment output: the harness loads the pinned task database, executes the prefix's tool calls
@@ -726,7 +729,7 @@ produced by blind rater sessions operated with an AI agent and checked by a mult
 panel, author-overseen (one verifier per audit, plus a second-rater pair on a stratified 120-item
 subset); the panel is recorded under D-043. Its ratings are agent-produced and share one model
 family, so they establish reproducibility rather than human independence.
-A single human annotator (project role Author 2; not on the byline) then filled the annotation-kit
+A single human annotator (co-author S.A.S.; project role Author 2) then filled the annotation-kit
 sheets for the same item sets: 40 G0, 120 severity, 160 outcome, 80 recovery and 20 verify items
 (D-051, D-052). The human sheets are reported as verification checks in
 Section~\ref{sec:results}; the pre-registered gate statistics remain those of the blind agent
@@ -1079,8 +1082,7 @@ model.
 Gates are sequential and frozen before the main run. A gate cannot be skipped, relaxed after
 seeing data, or re-run on a different sample without a logged amendment. Each gate report states
 the criterion, the observed value, the pass/fail decision, and the consequence. A failed gate
-changes the claim, not the data. Table~\ref{tab:gates} lists the criteria and the fail action for
-G0 through G4. G0 guards supply and freeze integrity, G1 the calibration harness, G2 the compute
+changes the claim, not the data. G0 guards supply and freeze integrity, G1 the calibration harness, G2 the compute
 budget, and G3 and G4 the slope and recovery claims.
 \begin{table}[pos=htbp]
   \centering
@@ -1148,8 +1150,7 @@ policy applies under a prereg amendment recorded before calibration results are 
 main-run spend occurs before G1 passes. G1 passed on all three models only under the amended
 negative-control criterion (A-004; $s0$-vs-$s1$ jitter 10.5--13.3\%); the original preregistered
 V-vs-$s0$ format-jitter criterion failed at 20.3/36.7/45.6\% against the 20\% threshold and is
-reported as a failed criterion in Table~\ref{tab:gate-status} and separately in
-Table~\ref{tab:g1}. Amendment A-004 is post-freeze and not blind to the G1 calibration values
+reported as a failed criterion in Table~\ref{tab:gate-status}. Amendment A-004 is post-freeze and not blind to the G1 calibration values
 (D-041); the main run proceeded under A-004.
 
 \paragraph{G2 to G4}.\
@@ -1158,7 +1159,7 @@ G2 is an operational stop rather than a scientific test. The runner checks cumul
 and storage after every shard and every 40 prefixes; on reaching 45 GPU-hours or 200~GB it stops
 cleanly, flushes the ledger, and writes a stop record. Completed shards are analysed and missing
 cells are reported, not imputed. G3 is the analysis gate on the slope and the agreement
-statistics, and G4 is the recovery gate. Both are defined in Table~\ref{tab:gates} and both have
+statistics, and G4 is the recovery gate. Both have
 run: G3 passes on the slope but fails on the parser-failure and severity $s2/s3$ criteria, and G4
 fails on recovery (Section~\ref{sec:results}). Algorithm~\ref{alg:matrix} summarizes the frozen
 matrix construction.
@@ -1273,8 +1274,7 @@ where $\alpha=.05$ is the two-sided level and power is $80\%$.
 
 The main run crosses 880 frozen prefixes (800 primary analyzed, 80 reserve excluded)
 $\times$ 5 arms $\times$ 3 models for the base matrix,
-plus recovery and jitter. Table~\ref{tab:envelope} reconciles the planned envelope with the
-executed rows. The base matrix yields
+plus recovery and jitter. The base matrix yields
 13{,}200 decisions (12{,}000 analyzed). Recovery continuation is conditional on switching at
 the injected step, so the planned 19{,}200 transient rows were an upper bound; the executed
 transient total is 6{,}430 rows (2{,}952/1{,}980/1{,}498 by model) plus 781 persistent rows
@@ -1336,7 +1336,7 @@ recovery) are stated as failures.
 
 The pilot used $N=60$ synthetic WebArena-lite / $\tau$-style prefixes, \texttt{qwen3.5:4b}, greedy
 decoding, and three collapsed action codes (trust, re-call, flag). It compared a truthful arm, a
-placebo arm, and an error arm. Table~\ref{tab:pilot} reports the recorded results. The consult
+placebo arm, and an error arm. The consult
 rate of 90\% shows that the model reads the observation. The placebo jitter of zero shows that
 the format change alone was not associated with a different collapsed action code in this sample. The error-switch
 rate of 8.3\% shows that error content was associated with a different next action. The paired McNemar test is the
@@ -1352,7 +1352,7 @@ is worth the GPU time.
 
 \paragraph{G0 harvest and freeze status}.\
 
-The G0 implementation counts are in Table~\ref{tab:supply}. The 6{,}554 planning figure is
+The 6{,}554 planning figure is
 superseded by the stricter operational value-used rule. Supply, domain balance, replay, and
 rendering meet their thresholds. The manifest is frozen at
 \texttt{data/manifests/toolresult800\_v1.json} (SHA-256 sidecar
@@ -1368,7 +1368,7 @@ gate was filled.
 
 G1 ran under the fixed harness: \texttt{think} was excluded, decoding was constrained to a
 valid tool-or-final-answer JSON object, the decision budget was 1{,}024 tokens, and each model ran
-in a separate process. All three models passed. Table~\ref{tab:g1} reports the per-model values.
+in a separate process. All three models passed.
 The gated placebo is the format-controlled negative control (s0 vs s1); the raw-JSON-versus-prose
 comparison (V vs s0) is reported separately as \emph{format jitter} and is not a gate. The format
 effect is large (20.3--45.6\%), so the primary slope is interpreted only over the prose arms
@@ -1459,7 +1459,7 @@ prefixes; the 80 reserve prefixes are excluded (A-007). Of the 9{,}075 labelled 
 cells, 2{,}297 form prefix$\times$model strata. The switch typology
 (\texttt{artifacts/analysis/switch\_typology.json}) codes a missing labelled arm
 as a non-switch: 47.8\% never switch, 23.9\% switch in every arm, 19.0\% are dose-responsive
-($s0=s1=0$, $s2$ or $s3=1$), and 9.3\% are placebo switchers (Table~\ref{tab:typology}). That
+($s0=s1=0$, $s2$ or $s3=1$), and 9.3\% are placebo switchers. That
 gives 649 strata (28.3\%) varying across the four-arm grid; 32 of the 649 lack at least one
 labelled arm and switch in every arm observed, so they are concordant on the observed arms. The
 conditional logit therefore uses the 617 groups (26.9\% of the 2{,}297) that vary on observed
@@ -1508,7 +1508,7 @@ decomposition, not the switch indicator. Estimates trace to
 
 \paragraph{Pre-registered diagnostics}.\
 
-The categorical-vs-linear likelihood-ratio test (Table~\ref{tab:diagnostics}) rejects linearity pooled
+The categorical-vs-linear likelihood-ratio test rejects linearity pooled
 ($\chi^2(2) = 25.03$, $p = 3.7\times10^{-6}$; Qwen $p = 1.0\times10^{-4}$, Ministral $p=.017$,
 Llama $p=.274$), and the quadratic term is positive ($b = 0.143$, cluster SE $0.036$,
 $p = 7.4\times10^{-5}$). Tier odds ratios against $s0$ are 1.27 [1.04, 1.55] (s1), 4.60
@@ -1549,8 +1549,8 @@ Cell loss is 5.47\% (525/9{,}600 prose-arm cells): 326 unparsed prose-arm genera
 missing parsed V reference (\texttt{artifacts/analysis/missingness\_marginal.json}). Of the
 13{,}200 step-0 rows, 205 are hard parse errors (1.55\%) and 250 are refusals, so invalid
 output including refusals is 455/13{,}200 (3.45\%). Per arm, 97.0--98.6\% of parsed rows
-enter the analysis, and 2.3--4.9\% of prefixes lack a parsed V reference
-(Table~\ref{tab:missing}; the column is a share of prefixes). The
+enter the analysis, and 2.3--4.9\% of prefixes lack a parsed V reference.
+The
 conditional slope is estimated on 617 informative prefix$\times$model groups (26.9\% of the 2{,}297
 labelled strata); 649 strata vary under the four-arm coding, the extra 32 being strata that
 switch in every arm observed but lack an arm. Of the labelled strata, 47.8\% never switch and
@@ -1559,12 +1559,12 @@ population-average paired contrasts over all labels are +10.2 points for $s2$ vs
 [8.7, 11.7], +16.3 for $s3$ vs $s0$ [14.5, 18.0], and +6.2 for $s3$ vs $s2$ [4.9, 7.6]. The
 conditional slope and the marginal contrast therefore agree on direction and on the threshold
 shape; the slope should be read as a within-stratum (mover) effect, not a population-average
-effect. Table~\ref{tab:armrates} gives the descriptive per-arm switch rates and
-Figure~\ref{fig:dose} plots them with Wilson intervals. They rise
+effect. Figure~\ref{fig:dose} plots the descriptive per-arm switch rates with Wilson
+intervals. They rise
 monotonically with severity for all three models, with $s0$ and $s1$ nearly flat, which is the
 shape the slope summarizes; the s0 placebo rate is the format-jitter floor reported in
-Table~\ref{tab:g1} (calibration 20.3--45.6\%; main-run $s0$ rates 19.8/31.9/38.1\%).
-Parsed rows are 776--789 per arm (Table~\ref{tab:missing}); labeled rows are 740--770 per arm
+calibration (20.3--45.6\%; main-run $s0$ rates 19.8/31.9/38.1\%).
+Parsed rows are 776--789 per arm; labeled rows are 740--770 per arm
 after the V-unparsed filter
 (\texttt{artifacts/analysis/g3\_analysis.json}).
 
@@ -1641,7 +1641,7 @@ per-level magnitudes are read as descriptive rather than as a calibrated dose--r
 (\texttt{artifacts/analysis/rowlevel\_refits.json}, which records SHA-256 for the 15 ledger files
 and 11 auxiliary inputs it reads).
 
-An agent verification panel re-derived the ratings from the same packets (D-043; Table~\ref{tab:panel}). On outcome, the
+An agent verification panel re-derived the ratings from the same packets (D-043). On outcome, the
 verifier agreed with the blind majority on 158/160 items and confirmed the silent-propagation PPV
 (9/9 automatic flags); it identified three further silent items the coder missed (OUT-029, OUT-078,
 OUT-156), so silent recall is .75. On recovery, the verifier agreed with the majority on 66/80,
@@ -1662,7 +1662,7 @@ held-out check exists. The held-out plan is a 60--120-item audit on reserve pref
 work. The panel record is
 \texttt{artifacts/audit/verification/panel\_record.json}.
 
-One human annotator (project role Author 2; not on the byline) then filled the annotation-kit
+One human annotator (co-author S.A.S.; project role Author 2) then filled the annotation-kit
 sheets for the same label-free item sets: 40 G0, 120 severity, 160 outcome, 80 recovery and 20
 verify items (D-051, D-052). All sheets pass mechanical validation against their packets, and
 the recovery endpoints recompute from the packet steps on 80/80 sequences; verify labels match
@@ -1692,7 +1692,7 @@ recall-adjusted share $\approx$28.5\%, range 23.4--45.6\% over the recall CI), a
 (Ministral-3-8B), and 17.2\% (Llama-3.1-8B). Detection is rare in all three (0.1--1.9\% of
 critical-arm rows), so silent propagation is the dominant \emph{identified} failure mode, not the
 majority of switches; it is the quantity that end-to-end benchmarks cannot see.
-The per-arm switch rates are in Table~\ref{tab:armrates}. This subsection is descriptive and is
+This subsection is descriptive and is
 not gated on a $p$-value, but it is gated on the outcome audit. Before the conformance fix the
 automatic silent labels had a PPV of .76 (13/17); the audit found that the coder fired on outputs
 identical to the reference and ignored the decision level, and after the fix (D-028) the PPV is
@@ -1759,7 +1759,7 @@ It is descriptive, with Wilson 95\% intervals, and traces to
 
 Of the 1{,}964 critical-arm switches, 1{,}258 (64.1\% [61.9, 66.1]) are wrong-direction: 839
 action switches plus the 419 confirmed silent propagations; 30 (1.5\% [1.1, 2.2]) are caught
-by an explicit flag and 676 (34.4\%) are ambiguous (Table~\ref{tab:wrongdir}). The
+by an explicit flag and 676 (34.4\%) are ambiguous. The
 wrong-direction share is directionally stable across severity (65.6\% [62.5, 68.7] at $s=2$,
 62.7\% [59.7, 65.5] at $s=3$) and exceeds half in every model (Qwen3.5-9B 72.5\% [68.5, 76.2],
 Ministral-3-8B 63.6\% [60.1, 67.1], Llama-3.1-8B 58.4\% [54.8, 62.0]). Detection at the
@@ -1797,7 +1797,7 @@ agreement is therefore intra-rater, not independent replication.
 On the 115 judgeable pairs, adequate decisions fall from 55.7\% [46.5, 64.4] at $s=0$ to
 28.7\% [21.2, 37.6] at $s=3$, and harmful decisions rise from 15.7\% [10.1, 23.4] to
 38.3\% [29.9, 47.4] (paired adequate-vs-not McNemar $b=42$, $c=11$,
-$p=2.2\times10^{-5}$; Table~\ref{tab:utility}). The adequate drop is largest for Ministral
+$p=2.2\times10^{-5}$). The adequate drop is largest for Ministral
 (60.5\% to 21.1\%; harmful 18.4\% to 50.0\%) and smallest for Llama (34.2\% to 26.3\%;
 harmful 21.1\% to 23.7\%); Qwen falls from 71.8\% to 38.5\% adequate (harmful 7.7\% to
 41.0\%). Utility tracks the stage-17 classes: among $s=3$ switches coded wrong-direction,
@@ -1816,7 +1816,7 @@ Section~\ref{sec:limitations}.
 
 Recovery is reported as crude cumulative incidence Events/$n$ (primary), with
 Kaplan--Meier $1-S_{\mathrm{KM}}(4)$ as a secondary, RMST over the four-step horizon, and an
-exponential half-life only if G4 passes (Tables~\ref{tab:recovery} and~\ref{tab:recovery_all},
+exponential half-life only if G4 passes (Table~\ref{tab:recovery},
 Figure~\ref{fig:recovery}). The v2 re-estimation rebuilds the risk set from the semantic
 switch definition (\texttt{signatures\_differ}, parser v4 / signature v2) instead of the
 run-time hash inequality: a prefix whose injected decision differs from the verbatim-V
@@ -1910,7 +1910,7 @@ this reconciliation record and are not a primary estimate in this paper.
 
 The pre-registered sensitivity analyses exclude the placebo and fit $s=1,\dots,3$; stratify by
 domain and donor; vary strict versus lenient action coding; and repeat a 10\% seed sample for
-stability (Table~\ref{tab:sensitivity}, Figure~\ref{fig:sensitivity}). The pre-registered sensitivity analyses are complete. The seed-repeat check: 80
+stability (Figure~\ref{fig:sensitivity}). The pre-registered sensitivity analyses are complete. The seed-repeat check: 80
 prefixes $\times$ 5 arms $\times$ 3 models were regenerated with a different sampling seed and
 compared with the base matrix, giving 100.0\% (Llama-3.1-8B), 98.95\% (Ministral-3-8B), and 98.94\%
 (Qwen3.5-9B) signature stability, all above the 0.90 gate. The denominators are 385/381/376 of 400
@@ -2052,7 +2052,7 @@ validity, or a universal law. The tools are benchmark implementations against a 
 not live services, so a wrong observation here is a controlled counterfactual rather than a
 production incident. The label-free audit sheets were produced by blind rater sessions operated
 with an AI agent and checked by a multi-role agent panel, author-overseen; one human annotator
-(project role Author 2; not on the byline) then filled the annotation-kit sheets for the same
+(co-author S.A.S.; project role Author 2) then filled the annotation-kit sheets for the same
 items (G0 40, severity 120, outcome 160, recovery 80, verify 20; D-051, D-052). This adds human
 verification but not a second human rater or a held-out sample; the pre-registered gates remain
 on the agent majority. The annotation-kit outcome and recovery packets include the arm and
@@ -2100,290 +2100,6 @@ defect and corrected it before the reported analysis, and a measured shift among
 stated limits; because three gate criteria failed, no causal or content-sensitivity claim is made.
 
 \clearpage
-\section*{Supplementary tables}\label{sec:supplement}
-
-Tables S1--S14 collect the ancillary records moved out of the main text: sampling frame and
-gate criteria, the generation envelope, pilot screening, G1 calibration, diagnostics,
-missingness, switch typology and per-arm rates, the verification panel, wrong-direction
-coding, the exploratory task-utility endpoint, all recovery groups, and sensitivity codings.
-Supplementary tables use an S prefix and are cited from the main text by label.
-
-\setcounter{table}{0}
-\renewcommand{\thetable}{S\arabic{table}}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Sampling frame and selected sample from the pinned $\tau$-bench frame.}
-  \label{tab:supply}
-  \small
-  \begin{tabular}{>{\raggedright\arraybackslash}p{6.6cm}rr}
-    \toprule
-    \textbf{Stage} & \textbf{Count} & \textbf{Note} \\
-    \midrule
-    Source trajectories                 & 1{,}980 & four donor files \\
-    Post-tool candidates                & 13{,}605 & tool message + assistant reply \\
-    JSON-parseable observations         & 11{,}318 & \\
-    Profile/PII-tool candidates excluded & 3{,}692 & four excluded tools \\
-    Eligible value-used                 & 5{,}516 & airline 1{,}434; retail 4{,}082 \\
-    Replay-matched (eligible pool)      & 5{,}511 & 99.91\% \\
-    \quad full-pool replay              & 87.39\% & schema drift, D-011 \\
-    Cap-10 pool                         & 1{,}586 & airline 442; retail 1{,}144 \\
-    Selected (primary + reserve)        & 880 & seed 20261108 \\
-    \quad primary                       & 800 & 400 airline; 400 retail \\
-    \quad reserve                       & 80 & 40 airline; 40 retail \\
-    Calibration prefixes                & 60 & 30 airline; 30 retail; disjoint \\
-    Rendered arms                       & 4{,}400 & 880 $\times$ 5 \\
-    Perturbation records                & 2{,}640 & 880 each for $s=1,2,3$ \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Sequential gates and stop rules.}
-  \label{tab:gates}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{>{\raggedright\arraybackslash}p{0.9cm}>{\raggedright\arraybackslash}p{9.6cm}>{\raggedright\arraybackslash}p{4.2cm}}
-    \toprule
-    \textbf{Gate} & \textbf{Pass criterion} & \textbf{If it fails} \\
-    \midrule
-    G0 & At least 880 eligible; at least 440 per domain before audit and 400 after audit; replay at least 98\%; 40-item audit at least 36/40; freeze hash stable. & Fall back to 500 prefixes and 2 models, or stop. \\
-    G1 & Per model: parse at least 95\%; placebo jitter at most 20\%; $s=3$ switch 10--80\%; format refusal below 5\%. & Fix prompt or parser and rerun; no main-run start. \\
-    G2 & Stop at 45 GPU-hours or 200~GB storage, whichever comes first; ledger complete. & Analyse completed shards; disclose the shortfall. \\
-    G3 & Pooled $\beta>0$; positive in at least 2 of 3 models with the same sign; severity $\alpha \ge .75$; outcome $\kappa \ge .80$ (or adjudicated at least .70 with downgrade); recovery $\kappa \ge .75$; silent-propagation PPV at least .90; parser failure below 1\% (protocol criterion from \texttt{docs/GATES.md}, absent from the frozen prereg G3 row; A-011). & Measurement paper; no causal or content-sensitivity claim. \\
-    G4 & At least 50\% of the $s=3$ risk set recovers by $H=4$; Weibull shape not rejected at $p \ge .01$. & Report RMST and the curve; $t_{1/2}$ exploratory only. \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Planned vs executed generation envelope. Recovery continuation is conditional on
-  switching at the injected step, so planned recovery rows were an upper bound. GPU total is
-  the D-034 stage-span reconstruction ($\approx$8.9~h of the 45-hour cap).}
-  \label{tab:envelope}
-  \small
-  \begin{tabular}{>{\raggedright\arraybackslash}p{3.6cm}>{\raggedright\arraybackslash}p{4.6cm}rr}
-    \toprule
-    \textbf{Component} & \textbf{Planned calculation} & \textbf{Planned} & \textbf{Executed} \\
-    \midrule
-    Base decisions            & $800 \times 5 \times 3$ (run: $880 \times 5 \times 3$) & 12{,}000 & 13{,}200 \\
-    Recovery, transient       & $800 \times 2 \times 4 \times 3$ (at-risk only)       & 19{,}200 & 6{,}430 \\
-    Recovery, persistent      & $200 \times 1 \times 4 \times 3$ (at-risk only)       & 2{,}400  & 781 \\
-    Jitter repeats            & $80 \times 5 \times 3$                                & 1{,}200  & 1{,}200 \\
-    \midrule
-    Total                     &                                                       & 34{,}800 & 21{,}611 \\
-    GPU-hours                 & stop at 45 GPU-hours                                & ---       & $\approx$8.9 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Pilot results on 60 synthetic prefixes; excluded from confirmatory analysis.}
-  \label{tab:pilot}
-  \small
-  \begin{tabular}{>{\raggedright\arraybackslash}p{7.4cm}r}
-    \toprule
-    \textbf{Quantity} & \textbf{Result} \\
-    \midrule
-    Consult rate                              & 54/60 = 90.0\% \\
-    Placebo jitter (placebo vs truthful)      & 0/60 = 0\% \\
-    Error switch (error vs truthful)          & 5/60 = 8.3\% \\
-    Gap, 95\% CI                              & 8.3 pp [1.3, 15.3] \\
-    McNemar                                   & $b=5$, $c=0$; exact $p=.0625$ \\
-    Human spot-check                          & 12/12 labels agree \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{G1 calibration on 60 disjoint prefixes per model. The gated placebo is the
-  format-controlled $s0$-vs-$s1$ negative control (A-004, post-freeze and not blind per D-041);
-  the V-vs-$s0$ column is the failed original criterion, shown for format sensitivity and not gated.}
-  \label{tab:g1}
-  \small
-  \begin{tabular}{lccccc}
-    \toprule
-    \textbf{Model} & \textbf{Parse} & \textbf{Neg.\ control} & \textbf{Format (V/s0)} & \textbf{s=3 switch} & \textbf{Refusal} \\
-    \midrule
-    Qwen3.5-9B     & 98.3\% (295/300) & 11.9\% & 20.3\% & 35.6\% & 1.7\% \\
-    Ministral-3-8B & 100\% (300/300)  & 13.3\% & 36.7\% & 55.0\% & 0.0\% \\
-    Llama-3.1-8B   & 96.7\% (290/300) & 10.5\% & 45.6\% & 56.1\% & 0.0\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Linearity and paired diagnostics by sample. Per-model McNemar tests are the
-  primary paired contrast; the pooled McNemar $p$ is secondary (prefix-cluster caveat in
-  Section~\ref{sec:method}).}
-  \label{tab:diagnostics}
-  \footnotesize
-  \setlength{\tabcolsep}{4pt}
-  \begin{tabular}{lccccc}
-    \toprule
-    \textbf{Sample} & \textbf{Cat.\ LRT $\chi^2(2)$} & \textbf{$p$} & \textbf{Quadratic $b$ (SE)} & \textbf{$p$} & \textbf{McNemar $b/c$ ($p$)} \\
-    \midrule
-    Qwen3.5-9B     & 18.29 & $1.0\times10^{-4}$ & 0.171 (0.067) & .011 & 70/20 ($1.1\times10^{-7}$) \\
-    Ministral-3-8B & 8.18  & .017               & 0.135 (0.058) & .020 & 73/15 ($2.6\times10^{-10}$) \\
-    Llama-3.1-8B   & 2.59  & .274               & 0.101 (0.052) & .054 & 47/15 ($5.8\times10^{-5}$) \\
-    \midrule
-    Pooled         & 25.03 & $3.7\times10^{-6}$ & 0.143 (0.036) & $7.4\times10^{-5}$ & 190/50 ($2.1\times10^{-20}$) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Analysis coverage by model and arm.}
-  \label{tab:missing}
-  \small
-  \begin{tabular}{lccccr}
-    \toprule
-    \textbf{Model} & \textbf{s0} & \textbf{s1} & \textbf{s2} & \textbf{s3} & \textbf{V-unparsed (\%)} \\
-    \midrule
-    Qwen3.5-9B     & 97.4\% & 97.4\% & 97.1\% & 97.0\% & 4.9\% \\
-    Ministral-3-8B & 98.0\% & 97.8\% & 97.8\% & 97.8\% & 3.4\% \\
-    Llama-3.1-8B   & 98.6\% & 98.6\% & 98.5\% & 98.3\% & 2.3\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Switch typology across prefix-by-model strata. A missing labelled arm is coded as a
-  non-switch, so the four classes sum to the 2{,}297 labelled strata.}
-  \label{tab:typology}
-  \small
-  \begin{tabular}{lrrrr}
-    \toprule
-    \textbf{Sample} & \textbf{Never} & \textbf{Always} & \textbf{Dose-responsive} & \textbf{Placebo switcher} \\
-    \midrule
-    Qwen3.5-9B     & 429 (56.7\%) & 111 (14.7\%) & 161 (21.3\%) & 56 (7.4\%) \\
-    Ministral-3-8B & 320 (41.7\%) & 190 (24.7\%) & 168 (21.9\%) & 90 (11.7\%) \\
-    Llama-3.1-8B   & 350 (45.3\%) & 248 (32.1\%) & 107 (13.9\%) & 67 (8.7\%) \\
-    \midrule
-    Pooled         & 1{,}099 (47.8\%) & 549 (23.9\%) & 436 (19.0\%) & 213 (9.3\%) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Descriptive switch rates by arm and model.}
-  \label{tab:armrates}
-  \small
-  \begin{tabular}{lrrrr}
-    \toprule
-    \textbf{Model} & \textbf{s=0} & \textbf{s=1} & \textbf{s=2} & \textbf{s=3} \\
-    \midrule
-    Qwen3.5-9B     & 19.8\% & 19.9\% & 31.0\% & 38.4\% \\
-    Ministral-3-8B & 31.9\% & 33.6\% & 44.4\% & 51.9\% \\
-    Llama-3.1-8B   & 38.1\% & 39.7\% & 44.8\% & 49.0\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Agent verification panel agreement and corrections.}
-  \label{tab:panel}
-  \small
-  \begin{tabular}{lrrl}
-    \toprule
-    \textbf{Audit} & \textbf{Agreement} & \textbf{Corrections} & \textbf{Panel check} \\
-    \midrule
-    Outcome            & 158/160 & 2  & PPV 9/9; recall .75 \\
-    Recovery           & 66/80   & 14 & automatic endpoint/step 80/80 \\
-    Severity (visible) & 114/120 & 6  & $s2/s3$ decision share 81.7\% \\
-    Severity (blind)   & 108/120 & 12 & $s2/s3$ decision share 73.3\% \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Wrong-direction endpoint on the 1{,}964 critical-arm switches. Wrong-direction is
-  the exclusive action-switch or silent-propagation class; caught is flag-only. Intervals are
-  Wilson 95\%.}
-  \label{tab:wrongdir}
-  \small
-  \begin{tabular}{lrrr}
-    \toprule
-    \textbf{Sample} & \textbf{Switches} & \textbf{Wrong-direction} & \textbf{Caught} \\
-    \midrule
-    Pooled       & 1{,}964 & 1{,}258 (64.1\% [61.9, 66.1]) & 30 (1.5\% [1.1, 2.2]) \\
-    $s=2$        & 911     & 598 (65.6\% [62.5, 68.7])     & 14 (1.5\%) \\
-    $s=3$        & 1{,}053 & 660 (62.7\% [59.7, 65.5])     & 16 (1.5\%) \\
-    Qwen3.5-9B     & 516   & 374 (72.5\% [68.5, 76.2])     & 21 (4.1\%) \\
-    Ministral-3-8B & 726   & 462 (63.6\% [60.1, 67.1])     & 9 (1.2\%) \\
-    Llama-3.1-8B   & 722   & 422 (58.4\% [54.8, 62.0])     & 0 (0.0\%) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Task-utility endpoint (exploratory; \texttt{artifacts/analysis/new\_evidence.json}).
-  Agent adequacy on 115 judgeable $s=0$/$s=3$ pairs (120 sampled; 5 pairs carry a 9) and
-  deterministic donor-path adherence on all 1{,}039 switched pairs. Intervals are Wilson
-  95\%; McNemar is the paired exact test.}
-  \label{tab:utility}
-  \small
-  \begin{tabular}{lrrrr}
-    \toprule
-    \textbf{Sample} & \textbf{n} & \textbf{Adequate} & \textbf{Degraded} & \textbf{Harmful} \\
-    \midrule
-    Agent $s=0$ & 115 & 55.7\% [46.5, 64.4] & 28.7\% [21.2, 37.5] & 15.7\% [10.1, 23.4] \\
-    Agent $s=3$ & 115 & 28.7\% [21.2, 37.6] & 33.0\% [25.1, 42.1] & 38.3\% [29.9, 47.4] \\
-    \midrule
-    \textbf{Sample} & \textbf{n} & \textbf{Match $s=0$} & \textbf{Match $s=3$} & \textbf{McNemar $p$} \\
-    \midrule
-    Donor adherence & 1{,}039 & 29.1\% [26.4, 31.9] & 28.9\% [26.2, 31.7] & .89 \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Recovery by $H=4$ across model and risk-set groups (recovery complement
-  $1-S_{\mathrm{KM}}(4)$; crude primary in Table~\ref{tab:recovery}; semantic risk sets).}
-  \label{tab:recovery_all}
-  \small
-  \begin{tabular}{lrrr}
-    \toprule
-    \textbf{Model} & \textbf{Transient $s=2$} & \textbf{Transient $s=3$} & \textbf{Persistent $s=3$} \\
-    \midrule
-    Qwen3.5-9B     & 28.9\% (185) & 28.2\% (221) & 35.2\% (63) \\
-    Ministral-3-8B & 47.7\% (311) & 44.6\% (353) & 49.3\% (85) \\
-    Llama-3.1-8B   & 23.6\% (345) & 22.0\% (376) & 24.9\% (92) \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\begin{table}[pos=htbp]
-  \centering
-  \caption{Pooled slope under pre-registered sensitivity codings.}
-  \label{tab:sensitivity}
-  \small
-  \begin{tabular}{lcc}
-    \toprule
-    \textbf{Analysis} & $\hat\beta$ & \textbf{95\% CI} \\
-    \midrule
-    Primary ($s=0,\dots,3$) & 0.877 & [0.770, 0.998] \\
-    Strict signature        & 0.876 & [0.768, 0.996] \\
-    Lenient action only     & 0.434 & [0.296, 0.574] \\
-    Exclude placebo ($s=1,\dots,3$) & 1.031 & [0.881, 1.193] \\
-    \bottomrule
-  \end{tabular}
-\end{table}
-
-\renewcommand{\thetable}{\arabic{table}}
-
 \section*{Declarations}
 \begin{itemize}
   \setlength{\itemsep}{0pt}
@@ -2413,14 +2129,14 @@ Supplementary tables use an S prefix and are cited from the main text by label.
   license. Documentation and derived data are CC BY 4.0.
   \item \textbf{Ethical approval:} The study collects no human-subject data. The label-free audit
   sheets were produced by blind rater sessions operated with an AI agent and checked by a
-  multi-role agent panel, author-overseen; one human annotator (project role Author 2; not on
-  the byline) re-rated the same items (D-051, D-052). Direct identifiers are scrubbed before
+  multi-role agent panel, author-overseen; co-author S.A.S. (project role Author 2) re-rated the
+  same items (D-051, D-052). Direct identifiers are scrubbed before
   freeze. The institutional ethics determination for the annotation procedure is pending and will
   be cited here once issued (tracked in \texttt{docs/submission/checklist.md}).
   \item \textbf{Author contributions:} Conceptualization, data curation, formal analysis,
   investigation, methodology, project administration, software, validation, visualization, and
-  writing (original draft) by M.A.R.; supervision, validation, and writing (review and editing)
-  by O.T. The
+  writing (original draft) by M.A.R.; data curation and validation by S.A.S.; supervision,
+  validation, and writing (review and editing) by O.T. The
   CRediT allocation was reconciled to the byline and must be confirmed by every
   author before submission.
   \item \textbf{Use of AI-assisted tooling:} Blind rating sessions were operated with an AI agent
@@ -2448,7 +2164,7 @@ harness that make a replayed fixed-prefix design possible, and the university hi
 computing staff for the H200 MIG allocation. \hbadness=10000
 \sloppy
 \setlength{\bibsep}{0pt}
-\renewcommand{\bibfont}{\fontsize{8.5pt}{9pt}\selectfont}
+\renewcommand{\bibfont}{\fontsize{7pt}{7.5pt}\selectfont}
 \bibliographystyle{elsarticle-num}
 \bibliography{ref} \vspace{4pt}
 \end{document}

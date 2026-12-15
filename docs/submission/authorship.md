@@ -1,11 +1,11 @@
 # Author list freeze — ToolResult-800 v1.0
 
-Status: reconciled to the byline 2026-11-22 (Task 7); **signatures pending**.
+Status: reconciled to the byline 2026-12-15 (D-054); **signatures pending**.
 No change to order, spelling, e-mail, ORCID, or CRediT without sign-off from all authors.
 
 ## Byline (matches `paper/toolresults.tex`)
 
-1. **Md. Atikur Rahaman** — corresponding author
+1. **Md. Atikur Rahaman** — first author
    - Affiliation: Computer Science and Engineering, United International University,
      Dhaka 1212, Bangladesh
    - E-mail: mrahaman2310298@bscse.uiu.ac.bd
@@ -13,17 +13,23 @@ No change to order, spelling, e-mail, ORCID, or CRediT without sign-off from all
    - CRediT: Conceptualization, Data curation, Formal analysis, Investigation,
      Methodology, Project administration, Resources, Software, Validation,
      Visualization, Writing – original draft, Writing – review & editing
-2. **Ohidujjaman Tuhin**
+2. **Saiful Alam Sabbir** — human annotator (project role Author 2)
+   - Affiliation: same as above
+   - E-mail: ssabbir2320105@bscse.uiu.ac.bd
+   - ORCID: 0009-0009-8460-1295
+   - CRediT: Data curation, Validation
+3. **Ohidujjaman Tuhin** — corresponding author (supervisor)
    - Affiliation: same as above
    - E-mail: [TBD — author to confirm]
    - ORCID: 0000-0002-8776-7145
    - CRediT: Supervision, Validation, Writing – review & editing
 
-Ghost-credit check (C14/M18): no other contributors are credited anywhere (prior S.A.S./M.M.A.
-entries reconciled out in P4.1). AI-agent sessions are tooling, not authors, and are disclosed
-in the paper's AI-use statement.
+Ghost-credit check (C14/M18): no other contributors are credited beyond the three listed
+(prior M.M.A. entries reconciled out in P4.1). AI-agent sessions are tooling, not authors, and
+are disclosed in the paper's AI-use statement.
 
 ## Sign-off
 
 - [ ] M.A.R. confirms order, spelling, e-mail, ORCID, CRediT — date: ______
+- [ ] S.A.S. confirms order, spelling, e-mail, ORCID, CRediT — date: ______
 - [ ] O.T. confirms order, spelling, e-mail, ORCID, CRediT — date: ______

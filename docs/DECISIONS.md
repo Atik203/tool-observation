@@ -6,6 +6,27 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
 
 ---
 
+## D-054 - Byline update: S.A.S. added as co-author; O.T. becomes corresponding author
+
+- **Date:** 2026-12-15
+- **Status:** accepted (author metadata update; signatures pending)
+- **Context:** the human annotation work was completed by Author 2, Saiful Alam Sabbir, who now
+  joins the byline; the supervisor, Ohidujjaman Tuhin, takes the corresponding-author role from
+  the first author.
+- **Decision:** byline becomes Md. Atikur Rahaman (first author), Saiful Alam Sabbir (second
+  author; project role Author 2; data curation and validation), Ohidujjaman Tuhin (corresponding
+  author; supervision, validation, review and editing). Updated in the `paper/toolresults.tex`
+  author block and PDF metadata, `CITATION.cff`, `docs/submission/authorship.md`,
+  `docs/submission/cover_letter.md`, the checklist sign-off table, and the audit wording that
+  previously said the human annotator was not on the byline. S.A.S. e-mail
+  `ssabbir2320105@bscse.uiu.ac.bd`, ORCID `0009-0009-8460-1295`.
+- **Consequences:** O.T.'s e-mail is still TBD and must be supplied before submission; all
+  authors' signatures on order, spelling, e-mail, ORCID and CRediT remain pending. The v1.0.2 DOI
+  archive (published 2026-11-23) carries the earlier two-author `CITATION.cff`; a v1.0.3 deposit
+  would be needed to update the archived metadata.
+
+---
+
 ## D-053 - Injected web build loader removed from main
 
 - **Date:** 2026-12-15

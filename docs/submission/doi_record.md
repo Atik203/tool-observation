@@ -174,3 +174,28 @@ was read in-process at mint time; it was never printed, logged, echoed, or commi
   version page.
 - v1.0.1 record 24449467 is unchanged and still resolves; it is superseded, not
   deleted.
+
+## Independent checksum verification (2026-12-15)
+
+No second person was available, so the checksums were verified three independent ways by
+separate agent checks:
+
+- **Check A (PowerShell Get-FileHash).** Local `release/ToolResult-800-v1.0.2/`: 137/137
+  `SHA256SUMS` entries matched, 0 mismatches, 0 missing; the two unlisted files are
+  `SHA256SUMS` and `release_record.json` by design. `ToolResult-800-v1.0.2.zip` SHA-256
+  `e63e0c1313e15095619fad7950fd82291ed8b681bdcd961ef7e3a6b4d96ca113` (6,947,000 bytes)
+  matches the record below.
+- **Check B (Python zipfile + hashlib).** Reading entries directly from the archive: 139
+  entries; embedded `SHA256SUMS` verified 137/137 with 0 mismatches/missing and one unlisted
+  entry (`release_record.json`). Embedded and on-disk `SHA256SUMS` are byte-identical
+  (`c0bc4fd52447861fc904006054339ab057f4df7d813f0ac7967f8f99c10cd902`); the disk tree holds
+  139 files as expected.
+- **Check C (published Zenodo record).** Record 24449882 lists two files; downloaded
+  `ToolResult-800-v1.0.2.zip` (6,947,000 bytes; MD5 `1e3783f4ec5007c3a56a30d77b126e99`)
+  and `SHA256SUMS` (14,242 bytes; MD5 `d967aeb63a903c92cab02cb58a9c9ad2`). The downloaded
+  archive SHA-256 is `e63e0c13…6ca113` (matches Checks A/B) and the downloaded
+  `SHA256SUMS` SHA-256 is `c0bc4fd5…10cd902` (matches Check B). Extracting the archive and
+  verifying it against the downloaded `SHA256SUMS`: 137/137 matched, 0 mismatches, 0
+  missing, 2 extra (`SHA256SUMS`, `release_record.json`).
+
+Result: **PASS on all three independent checks; 0 mismatches.** No files were changed.

@@ -88,28 +88,11 @@ def main() -> int:
     ]
     check(order == sorted(order), "Results -> Discussion -> Limitations -> Conclusion")
 
-    # 2. Table split: 11 main, 14 supplementary, 25 total.
-    supp_start = doc.index("\\section*{Supplementary tables}")
-    decl_start = doc.index("\\section*{Declarations}")
-    main_tex = doc[:supp_start]
-    supp_tex = doc[supp_start:decl_start]
-    main_labels = set(re.findall(r"\\label\{(tab:[^}]+)\}", main_tex))
-    supp_labels = set(re.findall(r"\\label\{(tab:[^}]+)\}", supp_tex))
+    # 2. Tables: 11 main-text tables, no supplement.
+    main_labels = set(re.findall(r"\\label\{(tab:[^}]+)\}", doc))
     check(main_labels == MAIN_TABLE_LABELS, f"main-text labels ({len(main_labels)})")
-    check(
-        supp_labels == SUPPLEMENT_TABLE_LABELS,
-        f"supplementary labels ({len(supp_labels)})",
-    )
-    check(main_tex.count("\\begin{table}") == 11, "11 main-text table environments")
-    check(
-        supp_tex.count("\\begin{table}") == 14,
-        "14 supplementary table environments",
-    )
-    check(doc.count("\\begin{table}") == 25, "25 table environments in total")
-    check(
-        "\\renewcommand{\\thetable}{S\\arabic{table}}" in tex,
-        "supplementary tables use an S prefix",
-    )
+    check(doc.count("\\begin{table}") == 11, "11 table environments")
+    check("\\section*{Supplementary tables}" not in tex, "no supplementary tables section")
 
     # 3. Abstract <= 250 words, keywords plain text.
     abstract = section_slice(tex, "\\begin{abstract}", "\\end{abstract}")
