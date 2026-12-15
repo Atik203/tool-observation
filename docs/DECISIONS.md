@@ -6,6 +6,35 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
 
 ---
 
+## D-058 - Declarations, dataset account, discussion, and conclusion polish
+
+- **Date:** 2026-12-16
+- **Status:** accepted (manuscript polish per author request)
+- **Context:** the authors asked to shorten the Declarations block to <=15 lines total, explain
+  the dataset in detail (construction and contents, per the skill's G6 checklist), shorten
+  Section 5.4 Discussion and Limitations, and expand the Conclusion to within 220 words.
+- **Decision:** Declarations now follow the HaluRISC template's itemized format and fit in
+  **15 rendered lines including the heading** (Funding; Competing interests; Data availability
+  with both DOIs; Code availability; Ethical statement; Author contributions; Use of AI-assisted
+  tooling); Acknowledgements is a single sentence. Section 4.2 Dataset Introduction
+  was rewritten as a detailed dataset account under five third-level subsubsections (4.2.1
+  overview/composition; 4.2.2 collection/eligibility; 4.2.3 replay/sampling/splits; 4.2.4
+  rendering/perturbations/labels; 4.2.5 format/quality/licensing), preserving all existing
+  counts and adding the release schema, validation checks, and licensing details already
+  recorded in `docs/DATA_CARD.md`. Section 5.4 was condensed from 1,212 to **923 words** while
+  retaining the gate failures, AI/human audit provenance, assigned-severity boundary, four
+  pre-registered claim-changing outcomes, and all limitation caveats. The Conclusion was
+  expanded to **198 words** (one paragraph, within the 220-word request) with tier odds ratios
+  and dataset/artifact contribution added. The forced `\clearpage` before Declarations was removed
+  so the 26-page build holds; `scripts/check_paper_structure.py` section-splitting regex was
+  updated to handle the end-of-document Conclusion section.
+- **Consequences:** clean-room build remains **26 pages** with 0 undefined references/citations;
+  `scripts/check_paper_structure.py` passes (including captions <=35 words and abstract <=300);
+  69/69 bib keys cited, 11 tables, 10 figures, 73 unique labels. The 14-file Overleaf zip and
+  PDFs are rebuilt. Authors must still verify the rewritten prose and the D-057 flagged items.
+
+---
+
 ## D-057 - Skill-aligned manuscript rewrite and figure regeneration
 
 - **Date:** 2026-12-15

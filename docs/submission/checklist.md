@@ -18,10 +18,12 @@ them.
 - [x] 6 keywords (journal cap); 4 highlights ≤85 chars (`docs/submission/highlights.md`).
 - [x] Fig. 4 is a labeled conceptual schematic (T5); no draft stamps; no `\pending{}` uses.
 - [x] PDF metadata title matches; byline/ORCID/CRediT reconciled (pending signatures below).
-- [x] Skill-aligned structure (D-057): six numbered main sections; Discussion and Limitations merged
-  into Results 5.4 with labels preserved; 250-word six-question Abstract; three-paragraph
-  Introduction; one-paragraph Conclusion; captions <=35 words; figures at 600 DPI and printed
-  width with >=9 pt (schematics) / >=10.5 pt (result plots) effective type
+- [x] Skill-aligned structure (D-057/D-058): six numbered main sections; Discussion and
+  Limitations merged into Results 5.4 (shortened to 923 words) with labels preserved;
+  250-word six-question Abstract; three-paragraph Introduction; one-paragraph 198-word
+  Conclusion; detailed 4.2 Dataset Introduction with 4.2.1--4.2.5 subsubsections;
+  Declarations 15 rendered lines including heading (itemized); captions <=35 words; figures at 600 DPI
+  and printed width with >=9 pt (schematics) / >=10.5 pt (result plots) effective type
   (`python scripts/check_paper_structure.py` passes).
 - [x] Clean-room compile from the 14-file Overleaf zip with the installed TeX Live 2026:
   `latexmk -pdf -interaction=nonstopmode -halt-on-error toolresults.tex` in a fresh temp

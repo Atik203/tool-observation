@@ -100,7 +100,9 @@ def main() -> int:
         "Discussion/Limitations labels live inside Results",
     )
     check("\\paragraph{" not in doc, "no \\paragraph micro-headings")
-    body_secs = re.findall(r"\\section\{[^}]*\}(.*?)(?=\\section\{|\\clearpage)", doc, re.S)
+    body_secs = re.findall(
+        r"\\section\{[^}]*\}(.*?)(?=\\section\{|\\section\*\{|\\clearpage|\Z)", doc, re.S
+    )
     sub_counts = [len(re.findall(r"\\subsection\{", sec)) for sec in body_secs]
     check(
         len(sub_counts) == 6 and max(sub_counts) <= 5,
