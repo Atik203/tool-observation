@@ -184,7 +184,6 @@ scratch/
 .deps/
 
 .vercel
-config.bat
 node_modules
 # Annotation trial outputs
 annotations/_trial/*
@@ -192,3 +191,4 @@ annotations/_trial/*
 
 # Local LaTeX build products
 paper/out/
+config.bat
