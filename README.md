@@ -6,7 +6,7 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](pyproject.toml)
 
-> **Research status: confirmatory study complete; manuscript in revision (2026-11-22).**
+> **Research status: confirmatory study complete; manuscript in revision (2026-12-15).**
 > The G0 pipeline and freeze are complete: 13,605 candidates → 5,516 eligible → 5,511
 > replay-matched → 880 sampled (800 primary + 80 reserve). The three-model main run
 > (13,200 generations), the 10% seed-repeat shard, and the recovery sequences are complete.
@@ -14,7 +14,8 @@
 > parser-failure criterion (1.55% vs <1%), the severity s2/s3 decision-changing criterion
 > (88.3% vs ≥90%), and the G4 recovery gate (21.3–32.9% semantic crude; KM 22.0–44.6% vs ≥50%) fail
 > and are reported as failures. The audit gates were rated by AI-agent sessions sharing one
-> model family, not by human raters; the G0 sheet verification remains deferred (D-021). The
+> model family; a human annotator later re-rated the same label-free items (G0 38/40; severity
+> s2/s3 50/60) without changing the three failed-gate verdicts (D-051, D-052). The
 > 60-prefix pilot remains a screening signal, **not** a dose-response law.
 
 ## Live site
@@ -39,7 +40,8 @@ triggers an automatic production deployment.
 - **Sample:** 800 primary + 80 reserve; 400 airline + 400 retail; cap-10 airline 442.
 - **Render:** 4,400 arms and 2,640 perturbation records; 100% s=0 value-set equality.
 - **Calibration:** 60 disjoint prefixes (30 airline + 30 retail).
-- **Freeze dry-run:** manifest shape validates; final freeze is blocked on the human audit.
+- **Freeze dry-run:** manifest shape validates; the freeze proceeded on the AI pre-audit
+  (D-021) and the human re-audit later scored 38/40 (D-051).
 - **Inference/analysis core:** next-decision prompt, parser, ledger, fake backend, lazy vLLM
   adapter, conditional-logit slope with prefix-cluster bootstrap, and recovery estimators are
   implemented and CPU-tested. No study prefix has been run on GPU.
@@ -49,11 +51,12 @@ triggers an automatic production deployment.
   (Qwen3.5-9B, Ministral-3-8B, Llama-3.1-8B AWQ) passed non-study fit checks at
   0.85/24k/batch 4; Qwen3.5 runs with its thinking block disabled. The main run, recovery,
   and jitter shards are complete (8.9 GPU-hours of the 45-hour allocation).
-- **Audit:** an AI pre-audit passes 40/40 mechanical checks; the official human G0 sheet remains
-  blank and the gate is not claimed. Label-free audit ratings were produced by AI-agent sessions
-  sharing one model family; human verification is deferred.
-- **Pending:** human 40-item G0 audit (≥36/40), human verification of the label-free audits, and
-  the ethics determination. The frozen `toolresult800_v1` manifest is present. The dataset is
+- **Audit:** an AI pre-audit passed 40/40 mechanical checks and was the freeze evidence (D-021);
+  a human re-audit of the same 40 prefixes scored 38/40 (D-051, ≥36/40). Label-free ratings were
+  produced by AI-agent sessions sharing one model family and re-rated by a human annotator
+  (D-052; severity s2/s3 50/60, outcome 154/159, recovery 68/80 against the agent consensus).
+- **Pending:** the held-out reserve audit and the ethics determination. The frozen
+  `toolresult800_v1` manifest is present. The dataset is
   archived at DOI <https://doi.org/10.5281/zenodo.24449882> (concept DOI
 <https://doi.org/10.5281/zenodo.24449466>; v1.0.1 is superseded because it leaked
 absolute build-machine/server paths).

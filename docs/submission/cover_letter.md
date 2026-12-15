@@ -35,9 +35,10 @@ exploratory blinded task-utility endpoint.
 packets/sheets, all analysis JSONs, preregistration + amendments, upstream MIT notice, and
 model-output license verification - with a table-to-artifact map and a one-command validator
 (`make validate-release`, including producer reruns that rebuild the T2-T6 analysis JSONs
-bit-identical). The distributed copy is PII-redacted and path-scrubbed. The G0
-harvest audit is an AI pre-audit with human verification deferred; all ratings are AI-agent
-produced, author-overseen — both stated in the paper, with a held-out human audit as future work.
+bit-identical). The distributed copy is PII-redacted and path-scrubbed. The G0 harvest audit
+was an AI pre-audit at freeze and a human re-audit scored 38/40 (D-051); all gate ratings are
+AI-agent produced, author-overseen, and were re-checked by a human annotator on the same
+label-free items (D-052), with a held-out human audit as future work — all stated in the paper.
 
 **Fit.** The manuscript cites 2025–26 neighbors (all arXiv IDs verified 2026-11-22).
 Highlights and keywords are within limits. Suggested handling: reviewers familiar with agent evaluation, measurement

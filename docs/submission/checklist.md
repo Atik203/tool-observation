@@ -47,7 +47,7 @@ them.
   25/25 with `--rerun` (six CPU-only producers, P6.3 refits included).
 - [x] License verification recorded (`licenses/`, `docs/submission/license_verification.md`);
   dual license recorded (data CC BY 4.0, code MIT).
-- [x] Data card corrected (no "human labels" claim; G0 provisional; release inventory).
+- [x] Data card corrected (human re-rating recorded; G0 result 38/40; release inventory).
 - [x] AI disclosure names sessions/dates/prompts/interface/hypothesis-blinding + T6
   single-agent part (paper Declarations).
 - [x] DOI minted and recorded in `CITATION.cff`, `docs/DATA_CARD.md`,
@@ -63,9 +63,8 @@ them.
   replaces absolute repository/server paths on every build, and `pii_rescan.json` /
   `path_rescan.json` report zero residual hits, so no fragment remains in the package).
 - [x] Human audit sheets filled by Author 2 on the label-free packets (G0 40, severity 120,
-  outcome 160, recovery 80, verify 20; D-051, D-052; PR #3 `a1da576`). The held-out reserve
-  audit is still not done, and the manuscript text still describes the audit as AI-only —
-  an editorial update is pending before submission.
+  outcome 160, recovery 80, verify 20; D-051, D-052; PR #3 `a1da576`). The manuscript now
+  records the human re-rating and the G0 result; the held-out reserve audit is still not done.
 - [ ] Ethics determination for the annotation procedure (paper cites as pending).
 - [ ] Author list freeze: sign-off on order, spelling, e-mails, ORCIDs, CRediT
   (`docs/submission/authorship.md`).

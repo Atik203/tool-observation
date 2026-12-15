@@ -56,10 +56,13 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
   - Verify: 20/20 agree; labels identical to the independent outcome-sheet pass.
 - **Consequences:** human verification of the label-free packets is complete and the sheets stand
   as recorded. Gate verdicts are unchanged: severity still fails the decision-changing criterion
-  (83.3%), recovery still fails on rate, outcome agreement remains high. The manuscript's audit
-  paragraphs (AI-operated, author-overseen; human verification deferred) still describe the
-  pre-D-052 state and need a separate editorial update before submission. This is one human rater
-  on the same label-free packets, not a second human rater and not the held-out reserve audit.
+  (83.3%), recovery still fails on rate, outcome agreement remains high. The manuscript audit
+  paragraphs, README, ROADMAP, data card and release checklist were updated on 2026-12-15 to
+  record the human re-rating (abstract, methods, gate table, results, limitations, declarations);
+  the outcome/recovery annotation-kit packets include the arm and severity/regime columns, so the
+  human re-rating is not arm-blind and is described as verification, not a held-out audit. This is
+  one human rater on the same label-free packets, not a second human rater and not the held-out
+  reserve audit.
 
 ---
 

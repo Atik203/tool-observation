@@ -13,7 +13,7 @@
 
 | Phase | Status | Exit gate | Current output |
 |---|---|---|---|
-| **P0 — Harvest and freeze** | ✅ | G0 (audit provisional) | 880 prefixes, 5 arms, 2,640 perturbations, manifest hash |
+| **P0 — Harvest and freeze** | ✅ | G0 (human re-audit 38/40; D-051) | 880 prefixes, 5 arms, 2,640 perturbations, manifest hash |
 | **P1 — Calibration** | ✅ | G1 (amended under A-004) | 60 prefixes × 3 models; prompt/parser frozen |
 | **P2 — Main run** | ✅ | G2 | 21,611 generations; 8.9 GPU-hours |
 | **P3 — Labels and analysis** | ✅ | G3 / G4 | β 0.877; three gate criteria failed |
@@ -27,7 +27,7 @@
 
 | Phase | What was completed | Evidence |
 |---|---|---|
-| **P0** | 13,605 candidates → 5,516 eligible → 5,511 replay-matched → 880 sampled (800 primary + 80 reserve); 4,400 arms; 2,640 perturbation records; 100% s=0 value-set equality; frozen manifest `toolresult800_v1.json` (SHA-256 `d6e034d7…`); G0 audit is an AI pre-audit 40/40 with human verification deferred (D-021). | `data/manifests/toolresult800_v1.json`; `artifacts/audit/g0_report.md`; `artifacts/audit/freeze_dry_run.json` |
+| **P0** | 13,605 candidates → 5,516 eligible → 5,511 replay-matched → 880 sampled (800 primary + 80 reserve); 4,400 arms; 2,640 perturbation records; 100% s=0 value-set equality; frozen manifest `toolresult800_v1.json` (SHA-256 `d6e034d7…`); G0 audit was an AI pre-audit 40/40 at freeze (D-021); human re-audit 38/40 (D-051). | `data/manifests/toolresult800_v1.json`; `artifacts/audit/g0_report.md`; `artifacts/audit/freeze_dry_run.json` |
 | **P1** | 60 disjoint prefixes × 3 models; parse 98.3 / 100 / 96.7%; gated negative-control jitter 11.9 / 13.3 / 10.5%; original V-vs-s0 format jitter 20.3 / 36.7 / 45.6% failed and was replaced by A-004 after calibration (post-freeze, not blind). | `artifacts/audit/g1_calibration_v3.json`; D-026, D-041, A-004 |
 | **P2** | 13,200 base generations + 7,211 recovery rows + 1,200 jitter rows = 21,611; 8.9 GPU-hours; no paid API; ledger per generation. | `data/runs/main/*/ledger.jsonl`; `artifacts/cost/` |
 | **P3** | Pooled β 0.877 (SE 0.059, 95% CI [0.770, 0.998]); 3/3 positive, Holm-significant; silent share 21.3% (419/1,964); label-free audits α .911, κ .987, recovery κ .920/.917. Gate failures: parser 1.55%, severity s2/s3 88.3%, recovery 24.4/32.9/21.3% crude on the semantic risk set (KM 28.2/44.6/22.0). | `artifacts/analysis/g3_analysis.json`; `g4_recovery_v2.json`; `artifacts/audit/blind_audit_result.json`; D-039/D-043 |
@@ -40,10 +40,10 @@ The detailed 25-row G0 table and ten-day sprint from the original plan are retir
 
 | Gate | Status | Observed | Consequence |
 |---|---|---|---|
-| **G0** | ✅ completed, provisional | AI pre-audit 40/40; human 40-item audit deferred (D-021); manifest hash verified | Freeze stands; human audit remains a disclosed deviation |
+| **G0** | ✅ completed | AI pre-audit 40/40 at freeze (D-021); human re-audit 38/40 (D-051); manifest hash verified | Freeze stands; human audit clears the ≥36/40 bar |
 | **G1** | ✅ completed, amended | Original V-vs-s0 format jitter failed at 20.3–45.6%; A-004 replaced it with s0-vs-s1 negative control 10.5–13.3% after calibration, not blind | Main run proceeded under A-004; original criterion must be reported as failed |
 | **G2** | ✅ | 21,611 rows; 8.9 GPU-hours; within 45-hour / 200 GB stop line | Sample complete; recovery conditional on switching |
-| **G3** | ❌ | Slope passes; parser failure 1.55% (fail); severity s2/s3 88.3% (fail); outcome κ .987 (pass); silent PPV 1.00 point, exact lower bound .66 | Measurement paper; no content-sensitivity claim |
+| **G3** | ❌ | Slope passes; parser failure 1.55% (fail); severity s2/s3 88.3% (fail; human 83.3%); outcome κ .987 (pass); silent PPV 1.00 point, exact lower bound .66 | Measurement paper; no content-sensitivity claim |
 | **G4** | ❌ | Crude recovery 24.4/32.9/21.3% by H=4 on the semantic risk set (KM 28.2/44.6/22.0); Weibull shape rejected 3/3 | Report curve/RMST; half-life exploratory; the “Ministral close” reading is retired |
 
 ---
@@ -66,15 +66,15 @@ The detailed 25-row G0 table and ten-day sprint from the original plan are retir
 
 ---
 
-## 4. P5 — Release and submission (⏳)
+## 4. P5 — Release and submission (🔄)
 
-1. Freeze author list, ORCIDs, CRediT, and corresponding author.
-2. Resolve ethics determination and AI-use statement; correct “author team” wording.
-3. Mint DOI; publish data card, manifest, scrubbed prefixes/observations/perturbations, audit packets, analysis JSONs, and ledger extracts.
-4. Verify τ-bench MIT notice and all three model output licenses.
-5. Build the 14-file Overleaf package (`toolresults.tex`, `ref.bib`, class files, `fig1–fig10.png`) and clean-room compile.
-6. Write cover letter and journal-specific highlights; check keyword limit.
-7. Submit; archive the submission checklist and gate record.
+1. 🔄 Author list, ORCIDs, CRediT and corresponding author recorded in `docs/submission/authorship.md`; signatures pending.
+2. 🔄 Ethics determination pending; AI-use statement updated in the manuscript. A single human annotator completed the label-free sheets (D-051, D-052).
+3. ✅ DOI minted: v1.0.2 `10.5281/zenodo.24449882` (concept `10.5281/zenodo.24449466`); data card, manifest, prefixes, perturbation records, audit packets, analysis JSONs and ledger extracts published.
+4. ✅ τ-bench MIT notice and model output licenses verified (`docs/submission/license_verification.md`); venue confirmation pending.
+5. ✅ 14-file Overleaf package built and clean-room compiled (36 pages, 0 undefined citations).
+6. 🔄 Cover letter and highlights drafted; journal/editor fields and final sign-off pending.
+7. ⏳ Submit; archive the signed submission checklist and gate record.
 
 **P5 exit:** DOI resolves; clean-room compile from the package; submission checklist signed.
 
@@ -98,7 +98,7 @@ The detailed 25-row G0 table and ten-day sprint from the original plan are retir
 | Cash | $0 |
 | Paid API | $0 |
 | Storage | within 200 GB project allocation |
-| Annotation | AI-agent sessions, author-overseen; no cash |
+| Annotation | AI-agent sessions plus one human annotator, author-overseen; no cash |
 
 ---
 
@@ -106,13 +106,12 @@ The detailed 25-row G0 table and ten-day sprint from the original plan are retir
 
 | Risk | Why it matters | Mitigation |
 |---|---|---|
-| **Recovery estimand** | KM vs crude changes the gate margin and the “close” claim | P4.2 re-estimation; report both |
-| **Claim/audit integrity** | Title/abstract overclaim; AI-only audit | P4.1/P4.3; measurement framing; human subset or “consistency check” |
-| **Reproducibility** | Artifacts gitignored; no DOI | P4.7; publish scrubbed package |
-| **PII/licensing** | Release risk; model output terms | Human PII audit; license verification |
-| **Reference recency** | 2024 maximum at a 2026 submission | P4.1/P4.5; add verified 2025–26 work |
-| **Scope / no task success** | Deviation ≠ harm | P4.6 endpoint or tighten every claim |
-| **Human audit capacity** | G0 and label audits deferred | Complete a 40-item human subset before submission |
+| **Author sign-offs** | Byline/ORCID/CRediT, ethics and submission approvals still pending | Complete `docs/submission/checklist.md` and `authorship.md` |
+| **Venue choice** | Journal, editor and format limits not filled in the cover letter | Pick venue; fill the cover letter and highlights |
+| **Held-out audit** | The human re-rating covers the same label-free packets; reserve prefixes are not audited | Run the reserve audit or state it as future work |
+| **Release hygiene** | v1.0.2 DOI is public; the repository docs changed after the deposit (human-audit wording) | Rebuild/release a new version if the archived docs must match |
+| **Git history** | `3d75fff` still contains the removed web loader | Optional coordinated purge; rotate any build secrets exposed |
+| **Scope** | One renderer, 8–9B models, no task success; claims stay bounded | Keep the claim boundary; do not widen without new evidence |
 
 ---
 

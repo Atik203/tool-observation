@@ -102,8 +102,8 @@ database and verified by replay, not LLM-generated prose.
 Raw τ-bench trajectories may contain names, emails, addresses, phone numbers, and payment
 identifiers. The release excludes profile-tool observations and scrubs direct identifiers.
 Decision-relevant content that is itself PII is excluded. A 40-item PII pre-audit was run before
-freeze (AI pre-audit adopted by the author; human verification deferred, D-021/A-005); a separate
-automated re-scan runs before release.
+freeze (AI pre-audit adopted by the author, D-021/A-005); a human re-audit of the same 40 prefixes
+later scored 38/40 (D-051), with no PII failure. A separate automated re-scan runs before release.
 
 Scrubber-artifact email fragments (a bare scrubber token followed by an unsanitized given
 name plus digits on the reserved `example.com` domain) survived the harvest scrub in the
@@ -151,11 +151,13 @@ within-prefix contrasts and for benchmarking detection/flagging behavior.
 - Donor prefixes come from gpt-4o/sonnet; target models continue off-policy histories.
 - Recovery is observed for four steps; longer horizons are censored.
 - Severity is ordinal and s=3 is compound.
-- Human labels come from a small team, not an external annotation vendor. **Correction
-  (2026-11-22): the preceding sentence was false. No human annotation was used.** All ratings were
-  produced by blind rater sessions operated with an AI agent and checked by a multi-role agent
-  panel, author-overseen (D-043); the task-utility endpoint is single-agent coded, author-overseen
-  (D-044). Agreement statistics measure consistency among sessions, not human independence.
+- Label-free audit ratings were produced by blind rater sessions operated with an AI agent and
+  checked by a multi-role agent panel, author-overseen (D-043). A single human annotator (project
+  role Author 2; not on the byline) later re-rated the same label-free items (G0 40, severity
+  120, outcome 160, recovery 80, verify 20; D-051, D-052); the annotation-kit outcome and
+  recovery packets include the arm and severity/regime columns, so that re-rating is not
+  arm-blind. The task-utility endpoint is single-agent coded, author-overseen (D-044). Agreement
+  statistics measure consistency among sessions, not correctness.
 
 ## 10. Maintenance
 
@@ -204,8 +206,8 @@ Packaged and published at `release/ToolResult-800-v1.0.2/` (139 files; version D
   (path-scrub counts and the 0-residual result).
 
 Validate: `make validate-release` (19/19 L1 on the package alone; `--rerun` with repo ledgers
-reruns the six CPU-only analysis producers for 25/25). The G0 harvest audit is an AI pre-audit
-(40/40) adopted by the author with human verification deferred (D-021, A-005); the freeze stands
-provisional on that item. The automated identifier re-scan is clean (reserved-domain
+reruns the six CPU-only analysis producers for 25/25). The G0 harvest audit was an AI pre-audit
+(40/40) at freeze (D-021, A-005); a human re-audit of the same 40 prefixes later scored 38/40
+(D-051). The automated identifier re-scan is clean (reserved-domain
 placeholders, synthetic-token echoes, and the redaction count reported in `pii_rescan.json`);
 the independent human re-scan is pending (see `docs/submission/checklist.md`).

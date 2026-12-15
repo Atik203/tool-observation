@@ -293,8 +293,8 @@
   slope marks a threshold at $s=2$. At least 21.3\% of
   1{,}964 critical-arm switches silently repeat the injected value (recall-adjusted
   $\approx$28.5\%). Re-serializing identical values shifts 20.3--45.6\% of calibration decisions;
-  format alone matters. Audits were blind and label-free but AI-operated and author-overseen;
-  the G0 human verification remains deferred, so the freeze is provisional.
+  format alone matters. Label-free audits were AI-operated and panel-checked; a human re-rating
+  (G0 38/40; $s2/s3$ 83.3\%) left the three failed gates unchanged.
 \end{abstract}
 
 % Keywords. Each keyword is separated by \sep
@@ -430,7 +430,7 @@ signal, and Section~\ref{sec:results} keeps it separate from the confirmatory an
 manuscript reports the completed study: the base matrix, recovery sequences, seed-repeat
 shard, and blind audits are done, so the results below replace the earlier placeholders. Three
 gate criteria failed and are reported as failures: the parser-failure rate (1.55\% against the 1\%
-protocol threshold), the severity audit's $s2/s3$ decision-changing share (88.3\% against 90\%),
+protocol threshold), the severity audit's $s2/s3$ decision-changing share (88.3\% against 90\%; 83.3\% under the human re-rating),
 and recovery (crude 24.4/32.9/21.3\% on the semantic risk set against 50\%). Every quantity in the results section
 traces to a ledger, a manifest, or an analysis artifact.
 
@@ -706,10 +706,10 @@ diagnostics.
 Raw $\tau$-bench trajectories may contain names, emails, addresses, phone numbers, and payment
 identifiers. Profile tools are excluded, direct identifiers become stable synthetic tokens, and a
 prefix is excluded if decision-relevant content is itself PII. A 40-item audit checks
-eligibility, PII, relevance, and replay before freeze; in this run the sheet was filled by an
-AI-assisted mechanical pre-audit (D-021), and the human verification required by the
-preregistration is reported as a deviation rather than as passed. A separate re-scan runs before
-release.
+eligibility, PII, relevance, and replay before freeze. In this run the sheet was filled at freeze
+by an AI-assisted mechanical pre-audit (D-021; A-005), and a human re-audit of the same 40
+prefixes later scored 38/40 (D-051), above the preregistered 36/40 bar. A separate re-scan runs
+before release.
 Raw trajectories, weights, caches, credentials, and run logs never enter the repository.
 Automatic labels are primary and are validated by blind audits. The severity audit uses 120
 observations (30 per level) rated by three separate blind rater sessions; the outcome audit
@@ -722,10 +722,16 @@ includes the injected true/false values; the recovery packet includes the per-st
 
 A first round was label-visible; the author accepted it under
 D-035, and it is archived as a sensitivity. The label-free round is primary (A-008). Its sheets were
-checked by a multi-role agent panel, author-overseen (one verifier per audit, plus a second-rater
-pair on a stratified 120-item subset); the panel is recorded under D-043. Its ratings are agent-produced and share one model
+produced by blind rater sessions operated with an AI agent and checked by a multi-role agent
+panel, author-overseen (one verifier per audit, plus a second-rater pair on a stratified 120-item
+subset); the panel is recorded under D-043. Its ratings are agent-produced and share one model
 family, so they establish reproducibility rather than human independence.
-The ratings were produced by blind rater sessions operated with an AI agent. The severity gate
+A single human annotator (project role Author 2; not on the byline) then filled the annotation-kit
+sheets for the same item sets: 40 G0, 120 severity, 160 outcome, 80 recovery and 20 verify items
+(D-051, D-052). The human sheets are reported as verification checks in
+Section~\ref{sec:results}; the pre-registered gate statistics remain those of the blind agent
+majority. Because the annotation-kit outcome and recovery packets include the arm and
+severity/regime columns, the human re-rating is not arm-blind. The severity gate
 requires Krippendorff's $\alpha \ge .75$ \cite{krippendorff}, a Jonckheere--Terpstra trend test at
 $p<.01$ \cite{jonckheere1954}, at least 90\% of $s=1$ items rated non-decision-changing, at least
 90\% of $s=2$ and $s=3$ items rated decision-changing, and no more than 20\% of $s=3$ items rated
@@ -1094,11 +1100,11 @@ budget, and G3 and G4 the slope and recovery claims.
     \toprule
     \textbf{Gate} & \textbf{Criterion (origin)} & \textbf{Observed} & \textbf{Verdict} \\
     \midrule
-    G0 & $\ge880$ eligible; replay $\ge98\%$; 40-item human audit $\ge36/40$ (preregistered) & 5{,}516 eligible; 99.91\% replay; AI pre-audit 40/40 adopted, human verification deferred (D-021; A-005) & provisional \\
+    G0 & $\ge880$ eligible; replay $\ge98\%$; 40-item human audit $\ge36/40$ (preregistered) & 5{,}516 eligible; 99.91\% replay; AI pre-audit 40/40 at freeze (D-021), human re-audit 38/40 (D-051) & pass \\
     G1 orig.\ & V-vs-$s0$ jitter $\le20\%$ (preregistered) & 20.3 / 36.7 / 45.6\% & \textbf{fail} \\
     G1 amend.\ & $s0$-vs-$s1$ $\le20\%$; parse $\ge95\%$; $s3$ 10--80\%; refusal $<5\%$ (A-004: post-freeze, not blind, D-041) & 10.5--13.3\%; parse 96.7--100\%; $s3$ 35.6--56.1\%; refusal 0--1.7\% & pass \\
     G3 slope & pooled $\beta>0$; $\ge2/3$ models same sign (preregistered) & $\hat\beta=0.877$; 3/3 positive & pass$^{\ast}$ \\
-    G3 severity & $\alpha\ge.75$; $s2/s3$ $\ge90\%$ (preregistered) & $\alpha=.911$; 88.3\% (53/60) & \textbf{fail} \\
+    G3 severity & $\alpha\ge.75$; $s2/s3$ $\ge90\%$ (preregistered) & $\alpha=.911$; 88.3\% (53/60); human 83.3\% (50/60) & \textbf{fail} \\
     G3 outcome & $\kappa\ge.80$; PPV $\ge.90$ (preregistered) & $\kappa=.987$; PPV 1.00, 9/9 (95\% lower bound .66) & pass \\
     G3 parser & failure $<1\%$ (protocol, not frozen prereg; A-011) & 205/13{,}200 (1.55\%) & \textbf{fail} \\
     G3 recovery agr.\ & $\kappa\ge.75$ (preregistered) & .920 / .917 & pass \\
@@ -1107,7 +1113,8 @@ budget, and G3 and G4 the slope and recovery claims.
   \end{tabular}
 \end{table}
 \noindent $^{\ast}$The slope passes as a measured shift among movers; because three gate criteria
-failed, no causal or content-sensitivity claim is made.
+failed, no causal or content-sensitivity claim is made. The G0 human audit was completed after the
+freeze (38/40; D-051); the freeze itself proceeded on the AI pre-audit (D-021; A-005).
 
 \paragraph{G0: harvest and freeze}.\
 G0 is CPU-only and costs \$0. It has five checks: supply of at least 880 eligible prefixes;
@@ -1123,10 +1130,10 @@ calibration set of 60 disjoint prefixes is selected. The freeze dry-run validate
 shape: 800 plus 80 prefixes, 4{,}400 arms, 2{,}640 perturbations, and 60 calibration prefixes.
 The freeze is complete: the manifest records 800 plus 80 prefixes, 4,400 arms, 2,640 perturbations,
 and 60 calibration prefixes, with message hashes, observation hashes, renderer version,
-field-registry hash, and preregistration hash. The 40-item sheet remains provisionally filled from
-the AI-assisted mechanical pre-audit that reports 40/40 (D-021), with the author's final
-verification deferred; the preregistration requires a human audit at 36/40, so that check is
-reported as provisional rather than passed.
+field-registry hash, and preregistration hash. At freeze the 40-item sheet was filled from
+the AI-assisted mechanical pre-audit that reported 40/40 (D-021; A-005); a human re-audit of the
+same 40 prefixes later scored 38/40 (D-051), above the preregistered 36/40 bar. Two relevance
+items failed (G0-009, G0-018) and stay in the sample; no row was replaced.
 
 \paragraph{G1: calibration}.\
 
@@ -1350,12 +1357,12 @@ superseded by the stricter operational value-used rule. Supply, domain balance, 
 rendering meet their thresholds. The manifest is frozen at
 \texttt{data/manifests/toolresult800\_v1.json} (SHA-256 sidecar
 \texttt{toolresult800\_v1.sha256.json}); the frozen prefix payload is
-\texttt{data/frozen/prefixes.jsonl}. The 40-item audit is provisionally filled from an AI-assisted
-mechanical pre-audit at 40/40 under decision D-021, with the authors' final verification deferred;
-the preregistration requires a human audit at 36/40 or better. The audit deviation is reported
-here rather than in a footnote, because a reader should be able to see exactly how the gate was
-filled. Final author verification is deferred under D-021; any replacement rows and the
-verification date will be logged in the manifest record.
+\texttt{data/frozen/prefixes.jsonl}. At freeze the 40-item audit was filled from an AI-assisted
+mechanical pre-audit at 40/40 under decision D-021; a human re-audit of the same 40 prefixes
+later scored 38/40 (D-051), above the preregistered 36/40 bar. The two relevance failures
+(G0-009, G0-018) remain in the frozen sample, and no re-sampling followed. The audit deviation is
+reported here rather than in a footnote, because a reader should be able to see exactly how the
+gate was filled.
 
 \paragraph{G1 calibration}.\
 
@@ -1576,7 +1583,7 @@ audits were re-run label-free (D-039; A-008): severity $\alpha = .911$ (nominal;
 outcome $\kappa = .987$, silent-propagation PPV $= 1.00$ (9/9; exact 95\% lower bound .66) with
 silent recall $.75$ (the coder misses three panel-confirmed silent items), and recovery
 $\kappa = .920$ (step) and $.917$ (endpoint). The severity audit misses one of its five criteria: 88.3\% of
-the design's $s2/s3$ items are rated decision-changing against the 90\% threshold (Table~\ref{tab:audit}; 7 majority-flagged items, 11--16 across verifier passes,
+the design's $s2/s3$ items are rated decision-changing against the 90\% threshold, and 83.3\% under the human re-rating (Table~\ref{tab:audit}; 7 majority-flagged items, 11--16 across verifier passes,
 listed in \texttt{artifacts/audit/blind\_audit\_result.json}); the other severity criteria pass
 (Jonckheere--Terpstra $p<10^{-4}$, $s1$ non-decision-changing 90.0\%, $s3$ absurd 3.3\%). The
 earlier label-visible round ($\alpha = .919$, $\kappa = .975$, PPV $= 1.00$, recovery $.787$) is
@@ -1651,10 +1658,25 @@ share one underlying model family, and two of the three severity sessions are id
 116/120 items, so $\alpha = .911$ is consistency among near-duplicate readings, not independent
 human reliability. The post-fix audit is explicitly in-sample: the corrected coder was conformed
 on the same 160 outcome items later used to certify $\kappa=.987$ and PPV $=1.00$, so no fresh
-held-out check exists. The held-out plan is a 60--120-item human audit on reserve prefixes in
-future work; until then the agreement statistics are reproducibility evidence, not independent
-validation. The panel record is
+held-out check exists. The held-out plan is a 60--120-item audit on reserve prefixes in future
+work. The panel record is
 \texttt{artifacts/audit/verification/panel\_record.json}.
+
+One human annotator (project role Author 2; not on the byline) then filled the annotation-kit
+sheets for the same label-free item sets: 40 G0, 120 severity, 160 outcome, 80 recovery and 20
+verify items (D-051, D-052). All sheets pass mechanical validation against their packets, and
+the recovery endpoints recompute from the packet steps on 80/80 sequences; verify labels match
+both the outcome sheet and the packet agent labels on 20/20 items. On the 60 assigned $s2/s3$
+severity items, the human rates 50/60 (83.3\%, 10 donor-unused) as decision-changing, so the
+human audit also fails the 90\% criterion; human severity agrees with the blind majority on
+114/120 items (95.0\%) and marks 4/30 assigned $s1$ items decision-changing. On outcome, the
+human agrees with the two-rater consensus on 154/159 items across all four labels (Cohen's
+$\kappa$: $Y$ .970, $Y^A$ .968, $Y^F$ 1.000, $Y^U$ .902). On recovery the human matches the
+packet recomputation on 80/80 and each agent rater's endpoint on 68/80 (85.0\%); the 12
+differences are rater over-credits. The sheets differ from the agent consensus on five outcome
+items (OUT-029, OUT-068, OUT-078, OUT-143, OUT-148) and six severity items (SEV-022, SEV-057,
+SEV-062, SEV-063, SEV-101, SEV-116); no gate verdict changes. This is a single human re-rating
+of the same label-free packets, not a second human rater and not the held-out reserve audit.
 
 
 \paragraph{Silent propagation and the outcome decomposition}.\
@@ -2025,22 +2047,25 @@ format, length, and salience, and the 20.3--45.6\% G1 format effect (main-run $s
 19.8/31.9/38.1\%) is the visible part of that bundle. A second renderer
 (\texttt{toolresult-fieldlist-v1}) is reported as an exploratory robustness check on a
 150-prefix subsample (Section~\ref{sec:results}); it does not widen the confirmatory claim,
-which remains one-template and one-sample. The held-out human audit is left to future work. It does not claim end-to-end task success, frontier-model behaviour, live-API
+which remains one-template and one-sample. The held-out reserve audit is left to future work. It does not claim end-to-end task success, frontier-model behaviour, live-API
 validity, or a universal law. The tools are benchmark implementations against a pinned database,
 not live services, so a wrong observation here is a controlled counterfactual rather than a
-production incident. The annotation was produced by blind rater sessions operated with an AI
-agent; the reported round is label-free (A-008) and was checked by a multi-role agent panel,
-author-overseen, not by
-human coauthors or an external vendor. The G0 40-item harvest audit is likewise an AI pre-audit
-(40/40) adopted by the author with human verification deferred (D-021, A-005); the freeze stands
-provisional on that item. That limits the independence of the audit and is stated in
-the declarations. Agreement statistics measure consistency among sessions, not correctness: the
+production incident. The label-free audit sheets were produced by blind rater sessions operated
+with an AI agent and checked by a multi-role agent panel, author-overseen; one human annotator
+(project role Author 2; not on the byline) then filled the annotation-kit sheets for the same
+items (G0 40, severity 120, outcome 160, recovery 80, verify 20; D-051, D-052). This adds human
+verification but not a second human rater or a held-out sample; the pre-registered gates remain
+on the agent majority. The annotation-kit outcome and recovery packets include the arm and
+severity/regime columns, so the human re-rating is not arm-blind. The G0 40-item harvest audit
+was an AI pre-audit (40/40) at freeze (D-021, A-005) and was later re-audited by the human at
+38/40 (D-051), clearing the 36/40 bar. Agreement statistics measure consistency among sessions,
+not correctness: the
 recovery panel found 14/80 rater over-credits while reproducing the automatic coding on 80/80
 sequences, and two severity sessions were identical on 116/120 items. The 18~GB slice runs at
 batch 4 rather than the planned batch 8; the G2 cap was not approached (about 8.9 GPU-hours of the
 45-hour budget), so the sample is complete. Three gate criteria failed and are reported as
 failures: the protocol parser-failure rate is 1.55\% against the 1\% threshold (3.45\% if refusals are
-counted; A-011), the severity audit's $s2/s3$ decision-changing share is 88.3\% against 90\%, and G4
+counted; A-011), the severity audit's $s2/s3$ decision-changing share is 88.3\% (agent majority; 83.3\% human) against 90\%, and G4
 recovery is crude 24.4/32.9/21.3\% on the semantic risk set (Kaplan--Meier 28.2/44.6/22.0\% secondary) against the 50\% threshold. The
 automatic labeling was
 corrected once, after the blind audit found a defect (D-028, A-006); the pre-fix analysis is also
@@ -2067,7 +2092,7 @@ cash on a university H200 slice. The base matrix, recovery sequences, and seed-r
 complete; the pooled slope is $0.877$ [0.770, 0.998], positive in all three models, and at least 21.3\% of
 critical-arm switches silently repeat the injected value (recall-adjusted $\approx$28.5\%). Three gate criteria failed: the
 protocol parser-failure rate
-(1.55\% against 1\%), the severity audit's $s2/s3$ decision-changing share (88.3\% against 90\%),
+(1.55\% against 1\%), the severity audit's $s2/s3$ decision-changing share (88.3\% agent majority; 83.3\% human; against 90\%),
 and recovery (crude 24.4/32.9/21.3\% on the semantic risk set, Kaplan--Meier 28.2/44.6/22.0\%, against 50\%); all are reported
 as failures. The
 contribution is the dataset, the within-prefix design, the audit procedure that caught a labeling
@@ -2386,11 +2411,12 @@ Supplementary tables use an S prefix and are cited from the main text by label.
   \item \textbf{Code availability:} The harvest, replay, rendering, inference, coding, and
   analysis code is available at \url{https://github.com/Atik203/tool-observation} under the MIT
   license. Documentation and derived data are CC BY 4.0.
-  \item \textbf{Ethical approval:} The study collects no human-subject data. Annotation was
-  produced by blind rater sessions operated with an AI agent and checked by a multi-role agent
-  panel, author-overseen; no human annotation was used and direct identifiers are scrubbed
-  before freeze. The institutional ethics determination for the annotation procedure is pending
-  and will be cited here once issued (tracked in \texttt{docs/submission/checklist.md}).
+  \item \textbf{Ethical approval:} The study collects no human-subject data. The label-free audit
+  sheets were produced by blind rater sessions operated with an AI agent and checked by a
+  multi-role agent panel, author-overseen; one human annotator (project role Author 2; not on
+  the byline) re-rated the same items (D-051, D-052). Direct identifiers are scrubbed before
+  freeze. The institutional ethics determination for the annotation procedure is pending and will
+  be cited here once issued (tracked in \texttt{docs/submission/checklist.md}).
   \item \textbf{Author contributions:} Conceptualization, data curation, formal analysis,
   investigation, methodology, project administration, software, validation, visualization, and
   writing (original draft) by M.A.R.; supervision, validation, and writing (review and editing)
@@ -2401,15 +2427,16 @@ Supplementary tables use an S prefix and are cited from the main text by label.
   (three sessions for the severity audit, two each for the outcome and recovery audits); a multi-role
   agent panel, author-overseen, re-derived every rating (one verifier per audit), and a second-rater pair
   re-rated a stratified 120-item subset. An AI-assisted mechanical pre-audit was used for the
-  40-item G0 check under D-021. The first, label-visible round was accepted by the author on
+  40-item G0 check under D-021; a single human annotator later completed the 40 G0, 120 severity,
+  160 outcome, 80 recovery and 20 verify sheets (D-051, D-052; 2026-12-15). The first, label-visible round was accepted by the author on
   2026-11-18 (D-035); the reported label-free round is primary (A-008) and its panel record is
   documented under D-043 (\texttt{artifacts/audit/verification/panel\_record.json}). Rater sessions ran in this
   project's agent-harness interface and wrote the released packet/sheet CSVs; the rater
   instruction files state the audit gates but not the study hypotheses, and the label-free packets
-  exclude arm labels, reference decisions, and automatic answers, so raters were blind to the
-  hypotheses tested. All sessions share one underlying model family (the session model identity was
-  not logged), so their agreement is reproducibility evidence, not human
-  independence. Dates: severity/outcome/recovery packets 2026-11-19, panel record 2026-11-18/19,
+  exclude reference decisions and automatic answers, so the agent raters did not see the
+  hypotheses tested. The agent sessions share one underlying model family (the session model
+  identity was not logged), so their agreement is reproducibility evidence; the human sheets are
+  a separate verification check reported in Section~\ref{sec:results}. Dates: severity/outcome/recovery packets 2026-11-19, panel record 2026-11-18/19,
   task-utility packets and codes 2026-11-22. The task-utility endpoint is exploratory (A-010),
   single-agent coded, same-session intra-rater only ($\kappa=.92$ on 38 re-codes), author-overseen (T6 forbids
   subagents, so no panel was possible there), and its packets, sealed maps, and codes are released
