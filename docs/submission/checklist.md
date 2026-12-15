@@ -62,8 +62,10 @@ them.
   are clean; the v1.0.2 builder redacts the scrubber-artifact identity class and
   replaces absolute repository/server paths on every build, and `pii_rescan.json` /
   `path_rescan.json` report zero residual hits, so no fragment remains in the package).
-- [ ] Human audit subset (G0 40-item + 60–120-item held-out) or accept the disclosed
-  AI-only status quo for this venue.
+- [x] Human audit sheets filled by Author 2 on the label-free packets (G0 40, severity 120,
+  outcome 160, recovery 80, verify 20; D-051, D-052; PR #3 `a1da576`). The held-out reserve
+  audit is still not done, and the manuscript text still describes the audit as AI-only —
+  an editorial update is pending before submission.
 - [ ] Ethics determination for the annotation procedure (paper cites as pending).
 - [ ] Author list freeze: sign-off on order, spelling, e-mails, ORCIDs, CRediT
   (`docs/submission/authorship.md`).

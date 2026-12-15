@@ -6,6 +6,63 @@ in `prereg/AMENDMENTS.md` before the affected analysis runs.
 
 ---
 
+## D-053 - Injected web build loader removed from main
+
+- **Date:** 2026-12-15
+- **Status:** accepted (security cleanup; history not rewritten)
+- **Context:** commit `3d75fff` ("docs: add weakness register and revise roadmap status") added
+  `web/init` (32,416 bytes), changed `web/package.json` `dev`/`build`/`start` to
+  `node init && ...`, appended an obfuscated decoder payload to `web/postcss.config.mjs`, and
+  removed `.env`, `.env.*`, `.env*` and `.vscode/` from `.gitignore`.
+- **Decision:** PR #3 (merged as `a1da576`) carries commit `fef757b`, which removes `web/init` and
+  restores `web/package.json`, `web/postcss.config.mjs`, and the `.gitignore` secret patterns to
+  their pre-`3d75fff` state. A re-scan of the current tree finds no `node init`,
+  `createRequire`, or obfuscated-blob signature, and no `.env*` file has ever been tracked.
+- **Consequences:** the tip of `main` is clean; local checkouts should be updated to it.
+  Commit `3d75fff` still contains the payload in history; purging it would need a coordinated
+  force-push and invalidate every clone, so that is left as an explicit owner decision. Any
+  environment that ran a web build between the two commits should treat its build secrets as
+  exposed.
+
+---
+
+## D-052 - Human annotation of the label-free audit sheets complete (Author 2)
+
+- **Date:** 2026-12-15
+- **Status:** accepted (human verification; single human rater, Author 2)
+- **Context:** Author 2 (Saiful-alam105) filled the four remaining label-free human sheets in
+  `annotations/` (PR #3, merged as `a1da576`): outcome (`4d824c7`, 160 items), recovery
+  (`52a3dec`, 80), severity (`5bae70f`, 120), and verify (`3bebadd`, 20); the G0 sheet
+  (40) was recorded in D-051. All four sheets were validated mechanically against their packets:
+  ids and order match, no blank or out-of-set cells, severity structure is internally consistent
+  (`severity=0` only when true=false; `3` only with a second leaf; `decision_changing`=1 exactly on
+  `severity>=2`; a note on every severity 2/3 row), outcome indicators are logically consistent
+  (YU only on s2/s3; no YU with YA/YF), recovery endpoints recompute exactly from `steps_text`
+  (80/80), and verify labels equal both the outcome sheet and the packet agent labels (20/20).
+- **Findings:**
+  - Severity: levels 0:30, 1:36, 2:26, 3:28; `absurd`=0; 4/30 assigned s1 items marked
+    decision-changing. Two rows (SEV-022, SEV-038) have a second leaf but are coded 1 because
+    neither leaf is used (valid reading of the rubric). On the 60 assigned s2/s3 items,
+    decision-changing = **50/60 = 83.3%** (10 donor-unused), still below the 90% bar (agent panel:
+    53/60 = 88.3%). Human vs agent majority: 114/120 exact (95.0%).
+  - Outcome: Y=47, YA=18, YF=1, YU=10, 113 all-zero rows. Human vs the agent rater consensus
+    (159 items where the two raters agree): 154/159 exact on all four labels; Y agreement 98.7%
+    (κ .970), YA 99.4% (κ .968), YF 100% (κ 1.000), YU 98.7% (κ .902). Disagreements: OUT-029,
+    OUT-068, OUT-078, OUT-143, OUT-148 (plus OUT-141, where the raters split and the human
+    matches rater 2 and the verifier).
+  - Recovery: R1=20, R2=8, censored=52; recomputation agrees 80/80. Human vs each agent rater's
+    endpoints: 68/80 (85.0%); the disagreements are the rater over-credits against the automatic
+    endpoint.
+  - Verify: 20/20 agree; labels identical to the independent outcome-sheet pass.
+- **Consequences:** human verification of the label-free packets is complete and the sheets stand
+  as recorded. Gate verdicts are unchanged: severity still fails the decision-changing criterion
+  (83.3%), recovery still fails on rate, outcome agreement remains high. The manuscript's audit
+  paragraphs (AI-operated, author-overseen; human verification deferred) still describe the
+  pre-D-052 state and need a separate editorial update before submission. This is one human rater
+  on the same label-free packets, not a second human rater and not the held-out reserve audit.
+
+---
+
 ## D-051 - First human G0 audit: 38/40 pass (Author 2)
 
 - **Date:** 2026-11-23
