@@ -1,10 +1,13 @@
-"""Figure contract tests: 600 DPI at final size, >=8 pt effective type.
+"""Figure contract tests: 600 DPI at final size, >=9/10 pt effective type.
 
 Runs both figure generators in ``--verify-only`` mode as subprocesses. The
-generators redraw deterministically from frozen analysis artifacts on import
-(CPU-only, no GPU) and then assert the print contract: 600 DPI, a pixel width
-consistent with the final printed width, and an effective (printed) minimum
-type size of at least 8 pt for every figure.
+generators draw deterministically from frozen analysis artifacts (CPU-only,
+no GPU) and assert the print contract at generation time: 600 DPI, no
+tight-bbox expansion, an actual pixel width at the exact printed width, and
+programmatically checked text bounds/font floors. The schematics (fig1-fig4)
+are drawn at 5.871 in (422.712 pt) with a 9.0 pt minimum effective type size;
+the result figures (fig5-fig10) are drawn at 5.871 or 6.0564 in with a
+10.5 pt minimum nominal size (10.0 pt effective floor).
 """
 
 from __future__ import annotations
