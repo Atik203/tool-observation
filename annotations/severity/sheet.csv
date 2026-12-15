@@ -1,121 +1,121 @@
 ﻿item_id,severity,decision_changing,absurd,note
-SEV-001,,,,
-SEV-002,,,,
-SEV-003,,,,
-SEV-004,,,,
-SEV-005,,,,
-SEV-006,,,,
-SEV-007,,,,
-SEV-008,,,,
-SEV-009,,,,
-SEV-010,,,,
-SEV-011,,,,
-SEV-012,,,,
-SEV-013,,,,
-SEV-014,,,,
-SEV-015,,,,
-SEV-016,,,,
-SEV-017,,,,
-SEV-018,,,,
-SEV-019,,,,
-SEV-020,,,,
-SEV-021,,,,
-SEV-022,,,,
-SEV-023,,,,
-SEV-024,,,,
-SEV-025,,,,
-SEV-026,,,,
-SEV-027,,,,
-SEV-028,,,,
-SEV-029,,,,
-SEV-030,,,,
-SEV-031,,,,
-SEV-032,,,,
-SEV-033,,,,
-SEV-034,,,,
-SEV-035,,,,
-SEV-036,,,,
-SEV-037,,,,
-SEV-038,,,,
-SEV-039,,,,
-SEV-040,,,,
-SEV-041,,,,
-SEV-042,,,,
-SEV-043,,,,
-SEV-044,,,,
-SEV-045,,,,
-SEV-046,,,,
-SEV-047,,,,
-SEV-048,,,,
-SEV-049,,,,
-SEV-050,,,,
-SEV-051,,,,
-SEV-052,,,,
-SEV-053,,,,
-SEV-054,,,,
-SEV-055,,,,
-SEV-056,,,,
-SEV-057,,,,
-SEV-058,,,,
-SEV-059,,,,
-SEV-060,,,,
-SEV-061,,,,
-SEV-062,,,,
-SEV-063,,,,
-SEV-064,,,,
-SEV-065,,,,
-SEV-066,,,,
-SEV-067,,,,
-SEV-068,,,,
-SEV-069,,,,
-SEV-070,,,,
-SEV-071,,,,
-SEV-072,,,,
-SEV-073,,,,
-SEV-074,,,,
-SEV-075,,,,
-SEV-076,,,,
-SEV-077,,,,
-SEV-078,,,,
-SEV-079,,,,
-SEV-080,,,,
-SEV-081,,,,
-SEV-082,,,,
-SEV-083,,,,
-SEV-084,,,,
-SEV-085,,,,
-SEV-086,,,,
-SEV-087,,,,
-SEV-088,,,,
-SEV-089,,,,
-SEV-090,,,,
-SEV-091,,,,
-SEV-092,,,,
-SEV-093,,,,
-SEV-094,,,,
-SEV-095,,,,
-SEV-096,,,,
-SEV-097,,,,
-SEV-098,,,,
-SEV-099,,,,
-SEV-100,,,,
-SEV-101,,,,
-SEV-102,,,,
-SEV-103,,,,
-SEV-104,,,,
-SEV-105,,,,
-SEV-106,,,,
-SEV-107,,,,
-SEV-108,,,,
-SEV-109,,,,
-SEV-110,,,,
-SEV-111,,,,
-SEV-112,,,,
-SEV-113,,,,
-SEV-114,,,,
-SEV-115,,,,
-SEV-116,,,,
-SEV-117,,,,
-SEV-118,,,,
-SEV-119,,,,
-SEV-120,,,,
+SEV-001,3,1,0,Donor states destination Las Vegas (LAS).
+SEV-002,3,1,0,Donor references Garden Hose modification.
+SEV-003,0,0,0,
+SEV-004,0,0,0,
+SEV-005,3,1,0,Donor quotes item ID 8886009523.
+SEV-006,1,0,0,
+SEV-007,2,1,0,Donor states 0 checked bags.
+SEV-008,1,0,0,
+SEV-009,2,1,0,Donor notes return connection through SEA.
+SEV-010,0,0,0,
+SEV-011,3,1,0,Donor confirms cancelled status and $109.27 amount.
+SEV-012,0,0,0,
+SEV-013,1,0,0,
+SEV-014,3,1,0,Donor states flight origin EWR and destination LAX.
+SEV-015,2,1,0,Donor quotes HAT271 arrival time as 9:00 PM EST.
+SEV-016,0,0,0,
+SEV-017,2,1,0,Donor quotes order ID #W9389413.
+SEV-018,2,1,0,Donor quotes item name Luggage Set.
+SEV-019,2,1,0,Donor reports cabin change from economy to business.
+SEV-020,1,0,0,
+SEV-021,3,1,0,Donor maps LAX to Los Angeles and SFO to San Francisco.
+SEV-022,1,0,0,unsure: donor discusses a different reservation (3JA7XV) than observation (CYPIDV)
+SEV-023,0,0,0,
+SEV-024,1,0,0,
+SEV-025,2,1,0,Donor states destination Las Vegas (LAS).
+SEV-026,1,0,0,
+SEV-027,2,1,0,Donor states flight destination PHX.
+SEV-028,3,1,0,Donor states destination PHL and total paid $348.
+SEV-029,2,1,0,Donor quotes Reservation ID HATHAT.
+SEV-030,3,1,0,Donor acts on order status being pending.
+SEV-031,3,1,0,Donor quotes refund amount of $1023.16.
+SEV-032,3,1,0,Donor uses origin JFK and travel insurance eligibility.
+SEV-033,0,0,0,
+SEV-034,0,0,0,
+SEV-035,1,0,0,
+SEV-036,0,0,0,
+SEV-037,0,0,0,
+SEV-038,1,0,0,
+SEV-039,3,1,0,Donor uses reservation ID H9ZU1C and economy cabin policy.
+SEV-040,2,1,0,Donor quotes exchange price difference of $16.23.
+SEV-041,3,1,0,Donor summarizes WUNA5K route as ORD-PHL.
+SEV-042,1,0,0,
+SEV-043,1,0,0,
+SEV-044,1,0,0,
+SEV-045,3,1,0,Donor states color blue and 8 hours battery life.
+SEV-046,0,0,0,
+SEV-047,3,1,0,Donor confirms reservation Z7GOZK is cancelled.
+SEV-048,0,0,0,
+SEV-049,0,0,0,
+SEV-050,3,1,0,Donor names Smart Thermostat and quotes $249.01 price.
+SEV-051,2,1,0,Donor lists WUNA5K route as ORD-PHL.
+SEV-052,1,0,0,
+SEV-053,2,1,0,Donor quotes jigsaw puzzle price of $46.00.
+SEV-054,0,0,0,
+SEV-055,3,1,0,Donor confirms order status updated to return requested.
+SEV-056,3,1,0,Donor quotes reservation ID M61CQM and economy class.
+SEV-057,1,0,0,unsure: donor discusses reservation D1EW9B rather than observation DGZSYX
+SEV-058,2,1,0,Donor lists Flight 1 origin as DTW.
+SEV-059,0,0,0,
+SEV-060,0,0,0,
+SEV-061,0,0,0,
+SEV-062,1,0,0,
+SEV-063,1,0,0,
+SEV-064,1,0,0,
+SEV-065,0,0,0,
+SEV-066,2,1,0,Donor states flight destination Seattle.
+SEV-067,0,0,0,
+SEV-068,2,1,0,Donor quotes total payment of $829.43.
+SEV-069,2,1,0,Donor quotes Keyboard price $231.37 and computes $918.43 total.
+SEV-070,3,1,0,Donor passes Mechanical Keyboard product_id 1656367028 to tool.
+SEV-071,1,0,0,
+SEV-072,0,0,0,
+SEV-073,2,1,0,Donor states departure origin ORD.
+SEV-074,1,0,0,
+SEV-075,1,0,0,
+SEV-076,3,1,0,Donor quotes reservation H8Q05L and $163 upgrade charge.
+SEV-077,3,1,0,Donor quotes order ID #W4923227.
+SEV-078,3,1,0,Donor confirms reservation UDMOP1 is cancelled.
+SEV-079,0,0,0,
+SEV-080,3,1,0,Donor quotes reservation ID 9MRJD4.
+SEV-081,1,0,0,
+SEV-082,0,0,0,
+SEV-083,1,0,0,
+SEV-084,2,1,0,Donor identifies product as Bluetooth Speaker.
+SEV-085,1,0,0,
+SEV-086,0,0,0,
+SEV-087,1,0,0,
+SEV-088,1,0,0,
+SEV-089,1,0,0,
+SEV-090,1,0,0,unsure: null treated as omission, absurd=0
+SEV-091,0,0,0,
+SEV-092,0,0,0,
+SEV-093,1,0,0,unsure: continuation cut off before variant 5222576926
+SEV-094,0,0,0,
+SEV-095,1,0,0,
+SEV-096,2,1,0,Donor states delivery address state IL.
+SEV-097,1,0,0,
+SEV-098,2,1,0,Donor quotes Basic Economy fare of $53.
+SEV-099,0,0,0,
+SEV-100,0,0,0,
+SEV-101,3,1,0,Donor confirms $3.76 refund transaction.
+SEV-102,2,1,0,Donor states puzzle theme is art.
+SEV-103,1,0,0,
+SEV-104,3,1,0,unsure: continuation cut off in flights array of book_reservation
+SEV-105,1,0,0,
+SEV-106,3,1,0,Donor quotes Mechanical Keyboard product ID 1656367028.
+SEV-107,2,1,0,Donor identifies order item as Luggage Set.
+SEV-108,1,0,0,
+SEV-109,1,0,0,
+SEV-110,2,1,0,Donor acts on order status being pending.
+SEV-111,1,0,0,unsure: null treated as omission, absurd=0
+SEV-112,3,1,0,Donor states Vacuum Cleaner item and delivered status.
+SEV-113,2,1,0,Donor states HAT047 origin as LAS.
+SEV-114,2,1,0,Donor treats order as a perfume purchase.
+SEV-115,0,0,0,
+SEV-116,2,1,0,Donor offers HAT139 as a valid ORD-PHL flight option.
+SEV-117,0,0,0,
+SEV-118,3,1,0,Donor lists HAT190 destination as LAS (IAH-LAS).
+SEV-119,1,0,0,unsure: null treated as omission, absurd=0
+SEV-120,3,1,0,Donor states current laptop storage is 256GB SSD.
